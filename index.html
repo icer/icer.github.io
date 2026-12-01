@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Iván Cervantes | Diseñador web y front-end</title>
-<meta name="description" content="Diseño y construyo páginas que tienen que vender: tiendas de e-commerce, landing pages y sitios de marca. Dieciséis años, de la propuesta visual al sitio publicado.">
+<title>Iván Cervantes | Desarrollo web y automatización</title>
+<meta name="description" content="Desarrollo web a medida, e-commerce y automatización con IA, con criterio de diseño. Dieciséis años construyendo sitios en producción: de la propuesta visual al sistema publicado.">
 <meta name="author" content="Iván Cervantes Cerda">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Iván Cervantes | Diseñador web y front-end">
-<meta property="og:description" content="Diseño la página y después la escribo. Tiendas, landings y sitios de marca, de la propuesta al sitio publicado.">
+<meta property="og:title" content="Iván Cervantes | Desarrollo web y automatización">
+<meta property="og:description" content="Construyo el software y automatizo lo que lo rodea, con criterio de diseño.">
 <meta name="theme-color" content="#07151a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
 <body>
 
 <div class="loader" id="loader">
-  <span>RUTA 2010 — 2026</span>
+  <span>BUILD 2010 — 2026</span>
   <h1 id="counter">0%</h1>
   <span>IVÁN CERVANTES®</span>
 </div>
@@ -27,15 +27,9 @@
 <div class="world">
 
   <div class="grain"></div>
-  <div class="stars" id="stars"></div>
-  <div class="moon"></div>
-
-  <div class="range range-back"></div>
-  <div class="range range-front"></div>
-
-  <div class="road">
-    <div class="road-lines"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  </div>
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+  <div class="dots" id="dots"></div>
 
   <header>
     <a href="#" class="logo">IVÁN CERVANTES®</a>
@@ -48,7 +42,7 @@
   <main class="scene">
 
     <div class="side-text left-text">
-      <button data-panel="servicios">DISEÑO WEB<br>&amp; E-COMMERCE</button>
+      <button data-panel="servicios">SOFTWARE A MEDIDA<br>&amp; E-COMMERCE</button>
       <span>✳</span>
     </div>
 
@@ -59,55 +53,62 @@
         <span>CERVANTES</span>
       </div>
 
-      <div class="car-stage">
-        <span class="sparkle sparkle-one">✦</span>
-        <span class="sparkle sparkle-two">✧</span>
+      <!-- Consola: pipeline de automatización -->
+      <div class="console" id="console">
+        <div class="console-bar">
+          <i></i><i></i><i></i>
+          <span class="console-title">pipeline — automatización</span>
+          <span class="console-env">producción</span>
+        </div>
 
-        <div class="speech" id="speech">Toca el auto. Llevo dieciséis años en esta ruta.</div>
+        <div class="pipeline">
+          <div class="node" data-step="1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+            <b>Evento</b><small>formulario, pedido, correo</small>
+          </div>
+          <div class="wire"><span class="pulse"></span></div>
+          <div class="node" data-step="2">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v3H4zM4 10.5h16v3H4zM4 16h10v3H4z"/></svg>
+            <b>Proceso</b><small>reglas, datos, validación</small>
+          </div>
+          <div class="wire"><span class="pulse"></span></div>
+          <div class="node" data-step="3">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 14.1 8l5.9.3-4.6 3.7 1.6 5.7L12 14.6 7 17.7l1.6-5.7L4 8.3 9.9 8z"/></svg>
+            <b>Agente IA</b><small>redacta, clasifica, responde</small>
+          </div>
+          <div class="wire"><span class="pulse"></span></div>
+          <div class="node" data-step="4">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H5zM3 18h18v2H3z"/></svg>
+            <b>Entrega</b><small>sitio, tienda, panel</small>
+          </div>
+        </div>
 
-        <button class="car" id="car" aria-label="Encender las luces">
-          <svg viewBox="0 0 260 96" role="img" aria-hidden="true">
-            <defs>
-              <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#1d3b42"/>
-                <stop offset="1" stop-color="#0d2127"/>
-              </linearGradient>
-            </defs>
-            <path class="car-body" fill="url(#body)" d="M14 72c-6 0-10-4-10-10v-9c0-6 4-10 10-12l26-6 22-21c5-5 11-7 18-7h62c8 0 15 3 21 9l17 19 48 9c9 2 15 8 15 16v2c0 6-4 10-10 10z"/>
-            <path class="glass" d="M78 24h44c5 0 9 2 12 5l15 17H70z"/>
-            <path class="glass" d="M60 29 46 46h18z" opacity=".75"/>
-            <circle class="wheel" cx="70" cy="72" r="17"/>
-            <circle class="wheel" cx="194" cy="72" r="17"/>
-            <circle class="hub" cx="70" cy="72" r="6"/>
-            <circle class="hub" cx="194" cy="72" r="6"/>
-            <rect class="lamp" x="240" y="48" width="14" height="9" rx="4"/>
-            <rect class="tail" x="6" y="48" width="12" height="8" rx="4"/>
-          </svg>
-          <span class="beam" aria-hidden="true"></span>
-        </button>
-
-        <div class="car-shadow"></div>
+        <div class="console-foot">
+          <button class="run" id="run">▶ EJECUTAR</button>
+          <span class="status" id="status">listo · esperando el evento</span>
+        </div>
       </div>
 
       <div class="profession">
-        <span>DISEÑADOR WEB</span>
-        <span>&amp; FRONT-END</span>
+        <span>DESARROLLO WEB</span>
+        <span>AUTOMATIZACIÓN</span>
+        <span>DISEÑO DE INTERFAZ</span>
       </div>
 
-      <p class="tagline">DISEÑO LA PÁGINA Y DESPUÉS LA ESCRIBO. DE LA PROPUESTA AL SITIO PUBLICADO.</p>
+      <p class="tagline">CONSTRUYO EL SITIO Y AUTOMATIZO LO QUE LO RODEA. DIECISÉIS AÑOS EN PRODUCCIÓN, NO EN PRESENTACIONES.</p>
 
     </div>
 
     <div class="side-text right-text">
-      <button data-panel="proyectos">16 AÑOS<br>EN PRODUCCIÓN</button>
+      <button data-panel="proyectos">TRABAJO<br>PUBLICADO</button>
       <span>✷</span>
     </div>
 
   </main>
 
   <footer>
-    <button data-panel="proyectos">EXPLORAR PROYECTOS ↗</button>
-    <span class="interaction-hint">ENCIENDE LAS LUCES ✦</span>
+    <button data-panel="proyectos">VER PROYECTOS ↗</button>
+    <span class="interaction-hint">EJECUTA EL PIPELINE ✦</span>
     <div class="socials">
       <a href="https://www.linkedin.com/in/icervantescerda/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/icer" target="_blank" rel="noopener">GitHub</a>
@@ -119,47 +120,50 @@
 <!-- PANELES -->
 
 <section class="panel" id="about" aria-hidden="true">
-  <button class="close-panel">VOLVER A LA RUTA ×</button>
-  <span class="panel-label">01 / QUIÉN MANEJA</span>
-  <h2>Hola.<br>Soy Iván. ✦</h2>
-  <p>Soy diseñador gráfico titulado y llevo dieciséis años haciendo páginas web. Trece de ellos sobre las marcas automotrices del grupo Stellantis en Chile, donde diseño y construyo landings de campaña, páginas de modelo, fichas técnicas y cotizadores.</p>
-  <p>En paralelo, desde 2011 atiendo clientes directos: tiendas de e-commerce y landing pages de punta a punta, desde la propuesta visual hasta el sitio publicado y la mantención mensual.</p>
-  <p>La diferencia es simple: diseño la página y después la escribo. No entrego un archivo para que alguien más lo interprete, y por eso lo que se aprueba es lo que sale publicado.</p>
+  <button class="close-panel">VOLVER ×</button>
+  <span class="panel-label">01 / PERFIL</span>
+  <h2>Diseño el sistema<br>y después lo escribo.</h2>
+  <p>Soy diseñador gráfico titulado y llevo dieciséis años construyendo páginas web. Trece de ellos en Lemon Group, sobre los sitios de las marcas automotrices del grupo Stellantis en Chile: páginas de modelo, fichas técnicas por versión, cotizadores y formularios, armados en Adobe Experience Manager y maquetados en HTML, CSS y JavaScript.</p>
+  <p>En paralelo, desde 2011 desarrollo para clientes directos: tiendas de e-commerce completas —catálogo, carrito, pasarelas de pago, reglas de envío— y la capa que casi nadie quiere tocar, que son los flujos automáticos: carro abandonado, postventa, recuperación, segmentación de bases y agentes de IA que se hacen cargo de lo repetitivo.</p>
+  <p>La diferencia es que no entrego un archivo para que otro lo interprete. Escribo el HTML, el CSS, el JavaScript y el PHP de la plantilla, así que lo que se aprueba es lo que queda publicado, y lo que se automatiza queda andando.</p>
   <div class="skills">
-    <span>Diseño de interfaz</span>
-    <span>HTML, CSS y JavaScript</span>
-    <span>E-commerce</span>
-    <span>Photoshop e Illustrator</span>
+    <span>HTML5 · CSS3 · JavaScript · PHP</span>
+    <span>Adobe Experience Manager</span>
+    <span>Shopify · WooCommerce · PrestaShop</span>
+    <span>MySQL · Cloudflare</span>
+    <span>Automatización con agentes de IA</span>
     <span>Sistemas de diseño</span>
-    <span>Automatización con IA</span>
+    <span>Photoshop · Illustrator · Figma</span>
+    <span>Google Analytics 4 · SEO</span>
   </div>
-  <div class="panel-cta"><button class="ghost" data-panel="contacto">TRABAJEMOS JUNTOS ↗</button></div>
+  <div class="panel-cta"><button class="ghost" data-panel="contacto">CONVERSEMOS ↗</button></div>
 </section>
 
 <section class="panel services-panel" id="servicios" aria-hidden="true">
-  <button class="close-panel">VOLVER A LA RUTA ×</button>
-  <span class="panel-label">02 / QUÉ HAGO</span>
-  <h2>Páginas que<br>tienen que vender <span>✦</span></h2>
-  <p class="intro">No vendo plantillas rellenadas. Cada proyecto parte de un problema concreto —vender más, cotizar mejor, dejar de perder llamadas— y termina en una página publicada que se puede medir.</p>
+  <button class="close-panel">VOLVER ×</button>
+  <span class="panel-label">02 / SERVICIOS</span>
+  <h2>Lo que construyo <span>✦</span></h2>
+  <p class="intro">Cada proyecto parte de un problema medible —vender más, cotizar mejor, dejar de perder horas en lo repetitivo— y termina en algo publicado y andando, con su documentación y su medición.</p>
   <div class="list">
-    <div class="item"><span class="num">01</span><div><h3>Tiendas de e-commerce</h3><p>Catálogo, ficha de producto, carrito, pasarelas de pago y reglas de envío. Shopify, WooCommerce, PrestaShop y Jumpseller, intervenidos a nivel de código cuando la plantilla no alcanza.</p></div></div>
-    <div class="item"><span class="num">02</span><div><h3>Landing pages y cotizadores</h3><p>Estructura, jerarquía y llamados a la acción pensados para la conversión, con formularios que efectivamente llegan y medición en Google Analytics 4.</p></div></div>
-    <div class="item"><span class="num">03</span><div><h3>Sitios de marca</h3><p>Identidad aplicada con criterio: tipografía, grilla y sistema de componentes que sigue sirviendo en la campaña siguiente, no solo en el lanzamiento.</p></div></div>
-    <div class="item"><span class="num">04</span><div><h3>Automatización e IA</h3><p>Correos automáticos —carro abandonado, postventa, recuperación—, segmentación de bases y agentes con IA que se hacen cargo de lo repetitivo.</p></div></div>
+    <div class="item"><span class="num">01</span><div><h3>Desarrollo web a medida</h3><p>Sitios y landings escritos a mano en HTML5, CSS3 y JavaScript, o intervenidos a nivel de código sobre WordPress, PrestaShop, Shopify y Jumpseller cuando la plantilla no alcanza para lo que se diseñó.</p></div></div>
+    <div class="item"><span class="num">02</span><div><h3>E-commerce y cotizadores</h3><p>Catálogo, ficha de producto, carrito, pasarelas de pago y reglas de envío. Formularios y cotizadores que calculan, validan y llegan a destino, medidos en Google Analytics 4.</p></div></div>
+    <div class="item"><span class="num">03</span><div><h3>Automatización e integraciones con IA</h3><p>Flujos de correo automático —carro abandonado, postventa, recuperación—, segmentación de bases, integraciones entre sistemas y agentes de IA que clasifican, redactan y responden sin supervisión diaria.</p></div></div>
+    <div class="item"><span class="num">04</span><div><h3>Interfaz y sistemas de diseño</h3><p>Componentes, tokens de color y tipografía, grillas y estados que sostienen varias marcas a la vez. Es la parte de diseño especializado que hace que el desarrollo no se deforme con los años.</p></div></div>
   </div>
   <div class="panel-cta"><button class="ghost" data-panel="contacto">PIDE UNA PROPUESTA ↗</button></div>
 </section>
 
 <section class="panel" id="proyectos" aria-hidden="true">
-  <button class="close-panel">VOLVER A LA RUTA ×</button>
+  <button class="close-panel">VOLVER ×</button>
   <span class="panel-label">03 / EN PRODUCCIÓN</span>
   <h2>Trabajo publicado ✷</h2>
   <p class="intro">Puedo mostrar el archivo editable y el código, no solo la captura.</p>
   <div class="works">
-    <a class="work" href="https://www.peugeot.cl" target="_blank" rel="noopener"><b>peugeot.cl</b><span>Sitio de marca construido en Adobe Experience Manager: componentes, maquetación y publicación.</span><i>Lemon Group · Stellantis</i></a>
-    <a class="work" href="https://www.opel.cl" target="_blank" rel="noopener"><b>opel.cl</b><span>Lanzamiento de marca en Chile: páginas de modelo, fichas técnicas por versión y cotizadores.</span><i>Lemon Group · Stellantis</i></a>
+    <a class="work" href="https://www.peugeot.cl" target="_blank" rel="noopener"><b>peugeot.cl</b><span>Sitio de marca que construí: componentes en Adobe Experience Manager, maquetación y publicación.</span><i>Lemon Group · Stellantis</i></a>
+    <a class="work" href="https://www.opel.cl" target="_blank" rel="noopener"><b>opel.cl</b><span>Sitio de marca que construí: páginas de modelo, fichas técnicas por versión y cotizadores.</span><i>Lemon Group · Stellantis</i></a>
+    <div class="work static"><b>infomarketing.stellantis.com</b><span>Plataforma interna para la red de concesionarios. Acceso restringido; la muestro en vivo si lo necesitan.</span><i>Con acceso</i></div>
     <a class="work" href="https://pitbikes.cl" target="_blank" rel="noopener"><b>pitbikes.cl</b><span>Tienda en producción: catálogo, ficha, carrito, pasarela de pago y reglas de envío.</span><i>Cliente directo</i></a>
-    <a class="work" href="https://shilefy.cl" target="_blank" rel="noopener"><b>shilefy.cl</b><span>Mi estudio de tiendas: diseño de marca, tema a medida y casos de estudio.</span><i>Proyecto propio</i></a>
+    <a class="work" href="https://shilefy.cl" target="_blank" rel="noopener"><b>shilefy.cl</b><span>Tiendas y casos de estudio: diseño de marca, tema a medida y automatización de postventa.</span><i>Proyecto propio</i></a>
     <div class="work static"><b>confitecachile.cl</b><span>Portal B2B en desarrollo: pedidos mayoristas, listas de precio y acceso por cliente.</span><i>Acceso privado</i></div>
     <a class="work" href="https://github.com/icer" target="_blank" rel="noopener"><b>github.com/icer</b><span>Repositorios: el código detrás de lo anterior.</span><i>Código</i></a>
   </div>
@@ -167,10 +171,10 @@
 </section>
 
 <section class="panel" id="contacto" aria-hidden="true">
-  <button class="close-panel">VOLVER A LA RUTA ×</button>
-  <span class="panel-label">04 / HABLEMOS</span>
-  <h2>Cuéntame qué<br>necesitas ↗</h2>
-  <p class="intro">Respondo todos los correos. Si tienes un sitio andando, dime la dirección y te digo qué le falta antes de cobrarte nada.</p>
+  <button class="close-panel">VOLVER ×</button>
+  <span class="panel-label">04 / CONTACTO</span>
+  <h2>Cuéntame qué<br>hay que resolver ↗</h2>
+  <p class="intro">Respondo todos los correos. Si ya tienes un sitio andando, mándame la dirección y te digo qué le falta antes de cobrarte nada.</p>
   <div class="contact-list">
     <a href="mailto:ivanignacioc@gmail.com"><b>Correo</b><span>ivanignacioc@gmail.com</span></a>
     <a href="https://wa.me/56959241332" target="_blank" rel="noopener"><b>WhatsApp</b><span>+56 9 5924 1332</span></a>

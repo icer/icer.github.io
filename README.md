@@ -1,7 +1,8 @@
 # Sitio personal — Iván Cervantes
 
 Sitio de una página, sin dependencias ni build: `index.html`, `styles.css`, `script.js`.
-Concepto: ruta nocturna con la cordillera de fondo. El auto se toca y enciende las luces.
+Orientación: desarrollo web, e-commerce y automatización con IA, con criterio de diseño.
+Concepto: consola de producción sobre una grilla técnica. El pipeline (Evento → Proceso → Agente IA → Entrega) se ejecuta al tocarlo.
 
 ## Verlo local
 ```
@@ -24,6 +25,6 @@ git push -u origin main
 5. Si después quieres `ivancervantes.cl`: en Pages → Custom domain, y en el DNS un CNAME a `icer.github.io`.
 
 ## Qué revisar antes de publicar
-- Reemplazar el auto SVG por una foto o ilustración propia si prefieres algo menos genérico.
 - Confirmar que `peugeot.cl` y `opel.cl` pueden citarse públicamente como trabajo propio (son de Lemon Group / Stellantis; el crédito está puesto como "Lemon Group · Stellantis").
 - Agregar capturas reales de proyectos cuando las tengas: hoy el panel de proyectos es solo texto.
+- El listado de proyectos sale del CV (postulaciones/04): opel.cl, peugeot.cl, infomarketing.stellantis.com, pitbikes.cl, shilefy.cl, confitecachile.cl y github.com/icer.
