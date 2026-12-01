@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iván Cervantes | Diseñador web y front-end</title>
+<meta name="description" content="Diseño y construyo páginas que tienen que vender: tiendas de e-commerce, landing pages y sitios de marca. Dieciséis años, de la propuesta visual al sitio publicado.">
+<meta name="author" content="Iván Cervantes Cerda">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Iván Cervantes | Diseñador web y front-end">
+<meta property="og:description" content="Diseño la página y después la escribo. Tiendas, landings y sitios de marca, de la propuesta al sitio publicado.">
+<meta name="theme-color" content="#07151a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <span>RUTA 2010 — 2026</span>
+  <h1 id="counter">0%</h1>
+  <span>IVÁN CERVANTES®</span>
+</div>
+
+<div class="world">
+
+  <div class="grain"></div>
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+
+  <div class="range range-back"></div>
+  <div class="range range-front"></div>
+
+  <div class="road">
+    <div class="road-lines"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <header>
+    <a href="#" class="logo">IVÁN CERVANTES®</a>
+    <nav>
+      <button data-panel="contacto" class="contact-button">HABLEMOS ↗</button>
+      <button data-panel="about">SOBRE MÍ</button>
+    </nav>
+  </header>
+
+  <main class="scene">
+
+    <div class="side-text left-text">
+      <button data-panel="servicios">DISEÑO WEB<br>&amp; E-COMMERCE</button>
+      <span>✳</span>
+    </div>
+
+    <div class="center-stage">
+
+      <div class="name">
+        <span>IVÁN</span>
+        <span>CERVANTES</span>
+      </div>
+
+      <div class="car-stage">
+        <span class="sparkle sparkle-one">✦</span>
+        <span class="sparkle sparkle-two">✧</span>
+
+        <div class="speech" id="speech">Toca el auto. Llevo dieciséis años en esta ruta.</div>
+
+        <button class="car" id="car" aria-label="Encender las luces">
+          <svg viewBox="0 0 260 96" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1d3b42"/>
+                <stop offset="1" stop-color="#0d2127"/>
+              </linearGradient>
+            </defs>
+            <path class="car-body" fill="url(#body)" d="M14 72c-6 0-10-4-10-10v-9c0-6 4-10 10-12l26-6 22-21c5-5 11-7 18-7h62c8 0 15 3 21 9l17 19 48 9c9 2 15 8 15 16v2c0 6-4 10-10 10z"/>
+            <path class="glass" d="M78 24h44c5 0 9 2 12 5l15 17H70z"/>
+            <path class="glass" d="M60 29 46 46h18z" opacity=".75"/>
+            <circle class="wheel" cx="70" cy="72" r="17"/>
+            <circle class="wheel" cx="194" cy="72" r="17"/>
+            <circle class="hub" cx="70" cy="72" r="6"/>
+            <circle class="hub" cx="194" cy="72" r="6"/>
+            <rect class="lamp" x="240" y="48" width="14" height="9" rx="4"/>
+            <rect class="tail" x="6" y="48" width="12" height="8" rx="4"/>
+          </svg>
+          <span class="beam" aria-hidden="true"></span>
+        </button>
+
+        <div class="car-shadow"></div>
+      </div>
+
+      <div class="profession">
+        <span>DISEÑADOR WEB</span>
+        <span>&amp; FRONT-END</span>
+      </div>
+
+      <p class="tagline">DISEÑO LA PÁGINA Y DESPUÉS LA ESCRIBO. DE LA PROPUESTA AL SITIO PUBLICADO.</p>
+
+    </div>
+
+    <div class="side-text right-text">
+      <button data-panel="proyectos">16 AÑOS<br>EN PRODUCCIÓN</button>
+      <span>✷</span>
+    </div>
+
+  </main>
+
+  <footer>
+    <button data-panel="proyectos">EXPLORAR PROYECTOS ↗</button>
+    <span class="interaction-hint">ENCIENDE LAS LUCES ✦</span>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/icervantescerda/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/icer" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- PANELES -->
+
+<section class="panel" id="about" aria-hidden="true">
+  <button class="close-panel">VOLVER A LA RUTA ×</button>
+  <span class="panel-label">01 / QUIÉN MANEJA</span>
+  <h2>Hola.<br>Soy Iván. ✦</h2>
+  <p>Soy diseñador gráfico titulado y llevo dieciséis años haciendo páginas web. Trece de ellos sobre las marcas automotrices del grupo Stellantis en Chile, donde diseño y construyo landings de campaña, páginas de modelo, fichas técnicas y cotizadores.</p>
+  <p>En paralelo, desde 2011 atiendo clientes directos: tiendas de e-commerce y landing pages de punta a punta, desde la propuesta visual hasta el sitio publicado y la mantención mensual.</p>
+  <p>La diferencia es simple: diseño la página y después la escribo. No entrego un archivo para que alguien más lo interprete, y por eso lo que se aprueba es lo que sale publicado.</p>
+  <div class="skills">
+    <span>Diseño de interfaz</span>
+    <span>HTML, CSS y JavaScript</span>
+    <span>E-commerce</span>
+    <span>Photoshop e Illustrator</span>
+    <span>Sistemas de diseño</span>
+    <span>Automatización con IA</span>
+  </div>
+  <div class="panel-cta"><button class="ghost" data-panel="contacto">TRABAJEMOS JUNTOS ↗</button></div>
+</section>
+
+<section class="panel services-panel" id="servicios" aria-hidden="true">
+  <button class="close-panel">VOLVER A LA RUTA ×</button>
+  <span class="panel-label">02 / QUÉ HAGO</span>
+  <h2>Páginas que<br>tienen que vender <span>✦</span></h2>
+  <p class="intro">No vendo plantillas rellenadas. Cada proyecto parte de un problema concreto —vender más, cotizar mejor, dejar de perder llamadas— y termina en una página publicada que se puede medir.</p>
+  <div class="list">
+    <div class="item"><span class="num">01</span><div><h3>Tiendas de e-commerce</h3><p>Catálogo, ficha de producto, carrito, pasarelas de pago y reglas de envío. Shopify, WooCommerce, PrestaShop y Jumpseller, intervenidos a nivel de código cuando la plantilla no alcanza.</p></div></div>
+    <div class="item"><span class="num">02</span><div><h3>Landing pages y cotizadores</h3><p>Estructura, jerarquía y llamados a la acción pensados para la conversión, con formularios que efectivamente llegan y medición en Google Analytics 4.</p></div></div>
+    <div class="item"><span class="num">03</span><div><h3>Sitios de marca</h3><p>Identidad aplicada con criterio: tipografía, grilla y sistema de componentes que sigue sirviendo en la campaña siguiente, no solo en el lanzamiento.</p></div></div>
+    <div class="item"><span class="num">04</span><div><h3>Automatización e IA</h3><p>Correos automáticos —carro abandonado, postventa, recuperación—, segmentación de bases y agentes con IA que se hacen cargo de lo repetitivo.</p></div></div>
+  </div>
+  <div class="panel-cta"><button class="ghost" data-panel="contacto">PIDE UNA PROPUESTA ↗</button></div>
+</section>
+
+<section class="panel" id="proyectos" aria-hidden="true">
+  <button class="close-panel">VOLVER A LA RUTA ×</button>
+  <span class="panel-label">03 / EN PRODUCCIÓN</span>
+  <h2>Trabajo publicado ✷</h2>
+  <p class="intro">Puedo mostrar el archivo editable y el código, no solo la captura.</p>
+  <div class="works">
+    <a class="work" href="https://www.peugeot.cl" target="_blank" rel="noopener"><b>peugeot.cl</b><span>Sitio de marca construido en Adobe Experience Manager: componentes, maquetación y publicación.</span><i>Lemon Group · Stellantis</i></a>
+    <a class="work" href="https://www.opel.cl" target="_blank" rel="noopener"><b>opel.cl</b><span>Lanzamiento de marca en Chile: páginas de modelo, fichas técnicas por versión y cotizadores.</span><i>Lemon Group · Stellantis</i></a>
+    <a class="work" href="https://pitbikes.cl" target="_blank" rel="noopener"><b>pitbikes.cl</b><span>Tienda en producción: catálogo, ficha, carrito, pasarela de pago y reglas de envío.</span><i>Cliente directo</i></a>
+    <a class="work" href="https://shilefy.cl" target="_blank" rel="noopener"><b>shilefy.cl</b><span>Mi estudio de tiendas: diseño de marca, tema a medida y casos de estudio.</span><i>Proyecto propio</i></a>
+    <div class="work static"><b>confitecachile.cl</b><span>Portal B2B en desarrollo: pedidos mayoristas, listas de precio y acceso por cliente.</span><i>Acceso privado</i></div>
+    <a class="work" href="https://github.com/icer" target="_blank" rel="noopener"><b>github.com/icer</b><span>Repositorios: el código detrás de lo anterior.</span><i>Código</i></a>
+  </div>
+  <div class="panel-cta"><button class="ghost" data-panel="contacto">CONVERSEMOS DE TU PROYECTO ↗</button></div>
+</section>
+
+<section class="panel" id="contacto" aria-hidden="true">
+  <button class="close-panel">VOLVER A LA RUTA ×</button>
+  <span class="panel-label">04 / HABLEMOS</span>
+  <h2>Cuéntame qué<br>necesitas ↗</h2>
+  <p class="intro">Respondo todos los correos. Si tienes un sitio andando, dime la dirección y te digo qué le falta antes de cobrarte nada.</p>
+  <div class="contact-list">
+    <a href="mailto:ivanignacioc@gmail.com"><b>Correo</b><span>ivanignacioc@gmail.com</span></a>
+    <a href="https://wa.me/56959241332" target="_blank" rel="noopener"><b>WhatsApp</b><span>+56 9 5924 1332</span></a>
+    <a href="https://www.linkedin.com/in/icervantescerda/" target="_blank" rel="noopener"><b>LinkedIn</b><span>in/icervantescerda</span></a>
+    <a href="https://github.com/icer" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/icer</span></a>
+  </div>
+  <p class="fineprint">Santiago, Chile · trabajo remoto · disponibilidad inmediata</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
