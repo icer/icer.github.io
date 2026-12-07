@@ -59,15 +59,28 @@
   const relatos = $$('.relato');
   const pasos   = $$('.paso');
   const avance  = $('.terminal__barra-progreso i');
-  if (relatos.length && pasos.length) {
-    let activo = 0;
-    const obsRelato = new IntersectionObserver(es => {
+  const chico   = matchMedia('(max-width:900px)').matches;
+
+  const marcar = n => {
+    pasos.forEach(p => p.classList.toggle('on', +p.dataset.paso <= n));
+    if (avance) avance.style.width = (n / pasos.length * 100) + '%';
+  };
+
+  if (chico && pasos.length) {
+    /* en movil no hay sticky: la terminal se ejecuta sola al entrar en pantalla */
+    const term = $('.terminal');
+    const obsTerm = new IntersectionObserver(es => {
       es.forEach(e => {
         if (!e.isIntersecting) return;
-        activo = +e.target.dataset.activa;
-        pasos.forEach(p => p.classList.toggle('on', +p.dataset.paso <= activo));
-        if (avance) avance.style.width = (activo / pasos.length * 100) + '%';
+        obsTerm.unobserve(e.target);
+        if (quieto) { marcar(pasos.length); return; }
+        pasos.forEach((_, i) => setTimeout(() => marcar(i + 1), 420 * (i + 1)));
       });
+    }, { threshold: .35 });
+    if (term) obsTerm.observe(term);
+  } else if (relatos.length && pasos.length) {
+    const obsRelato = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) marcar(+e.target.dataset.activa); });
     }, { threshold: .5, rootMargin: '-20% 0px -30% 0px' });
     relatos.forEach(r => obsRelato.observe(r));
   }

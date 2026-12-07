@@ -218,9 +218,29 @@ h1,h2,h3{margin:0;font-family:var(--display);font-weight:800;line-height:.95;let
 .relato p{color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem);margin:0}
 
 @media (max-width:900px){
+  /* En pantalla chica el bloque sticky supera el alto del viewport y la
+     terminal se corta por arriba. Se abandona el sticky: la terminal se
+     muestra completa y se ejecuta sola al entrar en pantalla. */
   .pipeline{grid-template-columns:1fr;gap:0}
-  .pipeline__sticky{position:sticky;top:8vh;padding:6vh 0;background:var(--night);z-index:3}
-  .pipeline__relato{padding:6vh 0 10vh;gap:14vh}
+  .pipeline__sticky{position:static;padding:4vh 0 0}
+  .pipeline__relato{padding:8vh 0 4vh;gap:7vh}
+  .h-seccion{margin-bottom:28px}
+
+  .terminal__cuerpo{padding:6px}
+  .paso{padding:12px 10px;gap:10px}
+  .paso strong{font-size:.95rem}
+  .paso .mono{font-size:.6rem}
+
+  /* cada relato lleva el numero de su paso */
+  .relato{max-width:none;padding-left:46px;position:relative}
+  .relato::before{
+    content:"0" attr(data-activa);
+    position:absolute;left:0;top:4px;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;
+    color:var(--amber);border:1px solid var(--line);
+    width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
+  }
+  .relato h3{font-size:1.35rem}
 }
 
 /* ============ NÚMEROS ============ */
