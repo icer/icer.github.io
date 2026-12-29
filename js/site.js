@@ -17,7 +17,8 @@
 
   /* ---------- Voz e idioma ---------- */
   let idioma = leer("giro-idioma"); if (!G.idiomas[idioma]) idioma = "es";
-  let voz = false, audio = null, activo = null, turno = 0;
+  let voz = false, audio = null, activo = null, turno = 0, dicho = { id: "", fin: true };
+  const boca = $(".giro__boca");
   const cuerpo = document.body, bVoz = $("#voz");
 
   const callar = () => {
@@ -34,7 +35,8 @@
   const hablar = id => {
     callar();
     if (!voz) return;
-    const yo = turno, on = () => yo === turno && cuerpo.classList.add("hablando"), off = () => yo === turno && cuerpo.classList.remove("hablando");
+    const yo = turno; dicho = { id, fin: false };
+    const on = () => yo === turno && cuerpo.classList.add("hablando"), off = () => { if (yo === turno) { cuerpo.classList.remove("hablando"); boca.style.transform = ""; dicho.fin = true; } };
     const leerla = () => {
       if (yo !== turno || !("speechSynthesis" in window)) return;
       const u = new SpeechSynthesisUtterance(G.lineas[id][idioma]), v = vozNavegador();
@@ -95,8 +97,29 @@
   giro.onclick = () => { rot += 360; if (activo) { escribir(activo); hablar(activo.dataset.linea); } };
   addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
   $("#partir").onclick = () => {
-    ponerVoz(true); hablar("inicio"); escribir(guias[0]);
-    setTimeout(() => $("#vuelta").scrollIntoView({ behavior: quieto ? "auto" : "smooth" }), 5200);
+    ponerVoz(true); hablar("inicio"); escribir(guias[0]); recorrer();
+  };
+
+  /* Recorrido con voz: avanza cuando Giro termina la frase. Cualquier gesto lo detiene. */
+  let viaje = 0;
+  const parar = () => { viaje++; };
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(e => addEventListener(e, parar, { passive: true, capture: true }));
+  const reloj = () => new Promise(r => requestAnimationFrame(r));
+  const recorrer = async () => {
+    const yo = ++viaje, sigue = () => yo === viaje && voz;
+    const oir = async id => {
+      const lim = performance.now() + 2500 + G.lineas[id][idioma].length * 110;
+      while (sigue() && performance.now() < lim && !(dicho.id === id && dicho.fin)) await reloj();
+      const p = performance.now() + 450; while (sigue() && performance.now() < p) await reloj();
+    };
+    const ir = async (y, ms) => {
+      const a = scrollY, b = Math.min(y, document.documentElement.scrollHeight - innerHeight), t = performance.now(); let k = 0;
+      if (quieto) return scrollTo({ top: b, behavior: "instant" });
+      while (sigue() && k < 1) { k = Math.min(1, (performance.now() - t) / ms); const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; scrollTo({ top: a + (b - a) * e, behavior: "instant" }); await reloj(); }
+    };
+    await oir("inicio");
+    for (const p of pasos) { if (!sigue()) return; const r = $("h3", p).getBoundingClientRect(); await ir(r.top + scrollY - innerHeight * (innerWidth <= 800 ? .72 : .42), p === pasos[0] ? 4200 : 2200); await oir(p.dataset.dice); }
+    if (sigue()) { await ir($("#areas").getBoundingClientRect().top + scrollY, 5200); }
   };
 
   /* ---------- La rueda ---------- */
@@ -134,7 +157,7 @@
       else { const f = quieto ? .5 : (t / 1500 + i * .37) % 1; p.setAttribute("cx", x + (cx - x) * f); p.setAttribute("cy", y + (cy - y) * f); p.setAttribute("opacity", v.radio > .6 ? 1 : 0); }
     });
   };
-  const pasos = $$(".pasos li"), guiaVuelta = $("#guia-vuelta");
+  const pasos = $$(".pasos li[data-paso]"), guiaVuelta = $("#guia-vuelta");
   const medirPaso = () => {
     const linea = innerHeight * (innerWidth <= 800 ? .82 : .55); let n = 0;
     pasos.forEach((p, i) => { if ($("h3", p).getBoundingClientRect().top < linea) n = i; });
@@ -166,8 +189,15 @@
   };
   abrir("marketing");
 
+  /* ---------- Video: solo corre a la vista y se puede pausar ---------- */
+  const vid = $("#copiloto"), bVid = $("#copiloto-boton"); let quiere = !quieto;
+  const rot_ = () => bVid.textContent = vid.paused ? "Reproducir" : "Pausar"; vid.onplay = vid.onpause = rot_; rot_();
+  bVid.onclick = () => { quiere = vid.paused; quiere ? vid.play() : vid.pause(); };
+  new IntersectionObserver(([x]) => x.isIntersecting && quiere ? vid.play().catch(() => {}) : vid.pause(), { threshold: .25 }).observe(vid);
+
   /* ---------- Un solo reloj ---------- */
-  let antes = 0;
+  const film = window.Film && window.Film(quieto);
+  let antes = 0, ix = 0, iy = 0, qx = 0, qy = 0;
   const cuadro = t => {
     const dt = Math.min(500, t - antes); antes = t;
     medirPaso(); elegir();
@@ -180,9 +210,16 @@
       aro.dataset.r = sig; aro.style.transform = `rotate(${sig}deg)`;
       const dx = mx - px - r.width / 2, dy = my - py - r.height / 2, m = Math.hypot(dx, dy) || 1, f = mx ? Math.min(5, m / 50) : 0;
       cara.style.transform = `translate(${dx / m * f}px,${dy / m * f}px)`;
+      if (film) {
+        /* se inclina hacia donde vuela y mira al cursor */
+        const a = quieto ? 1 : 1 - Math.exp(-dt / 140); ix += ((px - qx) / Math.max(dt, 8) * .5 + dx / m * f * .06 - ix) * a; iy += ((py - qy) / Math.max(dt, 8) * .5 + dy / m * f * .06 - iy) * a; qx = px; qy = py;
+        ix = Math.max(-1.1, Math.min(1.1, ix)); iy = Math.max(-1.1, Math.min(1.1, iy)); film.guia(t, sig, ix, iy, px, py, r.width);
+      }
+      const B = audio && !audio.paused && window.BOCAS && (BOCAS[idioma] || {})[dicho.id];
+      if (B) boca.style.transform = `scale(${1 - .02 * B[Math.floor(audio.currentTime * 25)] || 1},${.45 + .2 * (B[Math.floor(audio.currentTime * 25)] || 0)})`;
     }
-    const rr = rueda.getBoundingClientRect(); if (rr.bottom > 0 && rr.top < innerHeight) pintar(t, dt);
-    $(".tope").classList.toggle("fondo", scrollY > innerHeight * .8);
+    if (film) film.cuadro(t, dt, paso, mx, my);
+    else { const rr = rueda.getBoundingClientRect(); if (rr.bottom > 0 && rr.top < innerHeight) pintar(t, dt); }
     requestAnimationFrame(cuadro);
   };
   requestAnimationFrame(cuadro);

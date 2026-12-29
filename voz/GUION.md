@@ -1,11 +1,11 @@
 # Guion para grabar tu voz (Giro)
 
 **Cómo grabar**
-1. Notas de Voz en el iPhone, pieza cerrada con cortinas o ropa, teléfono a un palmo y medio de la boca.
+1. Notas de Voz en el Mac, pieza cerrada y sin ventilador, a unos 30 cm del micrófono. No teclees mientras grabas.
 2. Una sola toma. Lee las 15 líneas en este orden y deja **3 segundos de silencio** entre cada una.
 3. Si te equivocas, espera 3 segundos y repite la línea completa. Uso la última.
 4. Tono: como si le explicaras a un amigo, algo seco y sin locutor. Sonríe en la 1 y la 15.
-5. Guarda el archivo en esta carpeta (`sitio-ivan-cervantes/voz/`) con cualquier nombre.
+5. Al terminar, arrastra la grabación desde la lista de Notas de Voz a esta carpeta (`sitio-ivan-cervantes/voz/`).
 
 ## Español (obligatorio, cerca de 2 minutos)
 
