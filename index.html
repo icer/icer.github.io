@@ -3,247 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iván Cervantes | Desarrollo web y automatización</title>
-<meta name="description" content="Construyo el sitio y automatizo lo que lo rodea. Dieciséis años en producción, no en presentaciones.">
-<meta name="theme-color" content="#07151a">
+<title>Iván Cervantes | Gestión de negocios que gira sola</title>
+<meta name="description" content="Ordeno, conecto y automatizo la gestión de tu empresa: marketing, ventas, cotizaciones, cobros, clientes y reportes. Para que el negocio no dependa de que tú estés en todo.">
+<meta name="theme-color" content="#FDE397">
+<meta property="og:title" content="Tu negocio debería girar sin ti">
+<meta property="og:description" content="Gestión 360: ordenar, conectar y automatizar tu empresa. Iván Cervantes, Santiago de Chile.">
+<meta property="og:image" content="https://icer.github.io/images/ivan.jpg">
+<meta property="og:url" content="https://icer.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='%23fff' stroke='%232448B0' stroke-width='7'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=360c">
 </head>
 <body>
-
-<div class="grain" aria-hidden="true"></div>
-<div class="glow" aria-hidden="true"></div>
-
-<!-- barra de progreso de scroll -->
-<div class="progreso" aria-hidden="true"></div>
+<a class="saltar" href="#contenido">Ir al contenido</a>
 
 <header class="tope">
-  <a class="marca" href="#inicio">IVÁN CERVANTES<sup>®</sup></a>
-  <nav class="tope__nav">
-    <a href="#pipeline">PIPELINE</a>
-    <a href="#servicios">SERVICIOS</a>
-    <a href="#trabajo">TRABAJO</a>
-    <a class="btn-mini" href="#contacto">HABLEMOS <span>↗</span></a>
+  <a class="marca" href="#inicio">Iván Cervantes</a>
+  <nav class="tope__nav" aria-label="Secciones">
+    <a href="#vuelta">La vuelta</a>
+    <a href="#areas">Áreas</a>
+    <a href="#trabajo">Trabajo</a>
+    <a href="#contacto">Contacto</a>
   </nav>
+  <div class="control" role="group" aria-label="Guía Giro">
+    <button type="button" id="voz" aria-pressed="false"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span><span id="voz-texto">Voz</span></button>
+    <div class="idiomas" id="idiomas" role="group" aria-label="Idioma del guía"></div>
+  </div>
 </header>
 
-<main>
+<!-- Giro: el aro rueda, la cara se queda derecha -->
+<button type="button" class="giro" id="giro" aria-label="Giro, el guía. Toca para repetir la frase">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <g class="giro__aro"><circle cx="50" cy="50" r="39" fill="#fff" stroke="#2448B0" stroke-width="17"/><path d="M50 11a39 39 0 0 1 33.8 19.5" fill="none" stroke="#8DB2F7" stroke-width="17"/></g>
+    <g class="giro__cara" fill="#16233F"><g class="giro__ojos"><ellipse cx="40" cy="46" rx="4.4" ry="6.2"/><ellipse cx="60" cy="46" rx="4.4" ry="6.2"/></g><path class="giro__boca" d="M42 57.5h16a8 7 0 0 1-16 0z"/></g>
+  </svg>
+</button>
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="inicio">
-  <div class="hero__sticky">
-    <p class="hero__kicker" data-rev>SOFTWARE A MEDIDA &amp; E-COMMERCE</p>
-    <h1 class="hero__nombre">
-      <span class="linea"><span class="linea__in">IVÁN</span></span>
-      <span class="linea"><span class="linea__in acento">CERVANTES</span></span>
-    </h1>
-    <p class="hero__sub" data-rev>
-      Construyo el sitio y automatizo lo que lo rodea.<br>
-      Dieciséis años en producción, trece de ellos sobre las marcas de Stellantis en Chile.
-    </p>
-    <div class="hero__pie">
-      <span class="mono">SANTIAGO · CHILE</span>
-      <span class="scroll-hint mono">SCROLL <span class="scroll-hint__l"></span></span>
-      <span class="mono">2010 — 2026</span>
+<main id="contenido">
+
+<section class="inicio" id="inicio">
+  <div class="inicio__texto">
+    <h1>Tu negocio debería girar sin ti.</h1>
+    <p class="bajada">Ordeno, conecto y automatizo la gestión de tu empresa, del primer contacto al último cobro. Tú decides; lo repetitivo queda andando.</p>
+    <div class="guia" data-linea="inicio"><span class="asiento"></span><p class="dice" lang="es"></p></div>
+    <div class="acciones">
+      <button type="button" class="btn" id="partir">Recorrer con voz</button>
+      <a class="enlace" href="https://calendly.com/ivanignacioc/30min">Agendar 30 minutos</a>
     </div>
   </div>
+  <img class="inicio__foto" src="images/ivan.jpg" width="900" height="900" alt="Iván Cervantes, de frente, con camisa celeste">
 </section>
 
-<!-- ============ MARQUEE ============ -->
-<section class="marquee" aria-hidden="true">
-  <div class="marquee__pista">
-    <span>DESARROLLO WEB ✦ AUTOMATIZACIÓN ✦ DISEÑO DE INTERFAZ ✦ E-COMMERCE ✦ AGENTES IA ✦</span>
-    <span>DESARROLLO WEB ✦ AUTOMATIZACIÓN ✦ DISEÑO DE INTERFAZ ✦ E-COMMERCE ✦ AGENTES IA ✦</span>
+<section class="vuelta" id="vuelta" aria-labelledby="t-vuelta">
+  <div class="vuelta__cab">
+    <h2 id="t-vuelta">Una vuelta completa, en cuatro pasos</h2>
   </div>
-</section>
-
-<!-- ============ MANIFIESTO ============ -->
-<section class="manifiesto">
-  <p class="texto-grande">
-    <span data-palabras>No entrego un archivo para que otro lo interprete. Escribo el HTML, el CSS, el JavaScript y el PHP. Lo que se aprueba es lo que queda publicado, y lo que se automatiza queda andando.</span>
-  </p>
-</section>
-
-<!-- ============ PIPELINE STICKY ============ -->
-<section class="pipeline" id="pipeline">
-  <div class="pipeline__col">
-    <div class="pipeline__sticky">
-      <p class="eyebrow mono">01 — CÓMO FUNCIONA</p>
-      <h2 class="h-seccion">El pipeline<br>se ejecuta solo</h2>
-      <div class="terminal">
-        <div class="terminal__barra">
-          <i></i><i></i><i></i>
-          <span class="mono">pipeline — automatización</span>
-          <span class="terminal__estado mono">en producción</span>
-        </div>
-        <div class="terminal__cuerpo">
-          <div class="paso" data-paso="1">
-            <span class="paso__n mono">01</span>
-            <div><strong>Evento</strong><span class="mono">formulario, pedido, correo</span></div>
-            <span class="paso__ok">✓</span>
-          </div>
-          <div class="paso" data-paso="2">
-            <span class="paso__n mono">02</span>
-            <div><strong>Proceso</strong><span class="mono">reglas, datos, validación</span></div>
-            <span class="paso__ok">✓</span>
-          </div>
-          <div class="paso" data-paso="3">
-            <span class="paso__n mono">03</span>
-            <div><strong>Agente IA</strong><span class="mono">entiende, clasifica, responde</span></div>
-            <span class="paso__ok">✓</span>
-          </div>
-          <div class="paso" data-paso="4">
-            <span class="paso__n mono">04</span>
-            <div><strong>Entrega</strong><span class="mono">correo, ficha, panel</span></div>
-            <span class="paso__ok">✓</span>
-          </div>
-          <div class="terminal__barra-progreso"><i></i></div>
-        </div>
-      </div>
+  <div class="vuelta__cuerpo">
+    <div class="vuelta__fija">
+      <svg id="rueda" viewBox="0 0 600 600" role="img" aria-label="Seis áreas del negocio que primero dependen de ti y terminan conectadas en un círculo que funciona solo"></svg>
+      <div class="guia" data-linea="todo" id="guia-vuelta"><span class="asiento"></span><p class="dice" lang="es"></p></div>
     </div>
-  </div>
-  <div class="pipeline__relato">
-    <article class="relato" data-activa="1">
-      <h3>Llega el evento</h3>
-      <p>Un cliente completa un formulario a las 2 de la mañana. Un pedido entra por el carrito. Un correo cae en la bandeja. Nadie está mirando — y no hace falta.</p>
-    </article>
-    <article class="relato" data-activa="2">
-      <h3>El proceso decide</h3>
-      <p>Se validan los datos, se cruzan con el inventario, se calcula el despacho. Las reglas que tú defines, aplicadas igual la vez mil que la primera.</p>
-    </article>
-    <article class="relato" data-activa="3">
-      <h3>El agente responde</h3>
-      <p>Lee lo que el cliente escribió de verdad, no lo que el formulario esperaba. Clasifica, responde en tu tono y escala a un humano solo cuando corresponde.</p>
-    </article>
-    <article class="relato" data-activa="4">
-      <h3>Y entrega</h3>
-      <p>Correo al cliente, ficha al sistema, aviso a tu teléfono. Tú entras cuando hay una decisión que tomar, no para copiar y pegar.</p>
-    </article>
+    <ol class="pasos">
+      <li data-paso="0" data-dice="todo"><h3>Hoy: todo pasa por ti</h3><p>Respondes mensajes, cotizas, cobras, publicas y armas el informe. El negocio avanza a la velocidad de tu agenda, y se detiene cuando tú te detienes.</p></li>
+      <li data-paso="1" data-dice="ordenar"><h3>Ordenar</h3><p>Miramos cómo se hace cada cosa de verdad, no como dice el manual. Queda definido qué entra, qué sale, quién responde y qué sobra.</p></li>
+      <li data-paso="2" data-dice="conectar"><h3>Conectar</h3><p>Tu tienda, tu correo, tus planillas y tus formularios comparten la misma información. Un dato se escribe una sola vez.</p></li>
+      <li data-paso="3" data-dice="soltar"><h3>Soltar</h3><p>Lo repetitivo corre solo, con reglas que tú aprobaste. Cuando algo se sale de lo normal, te avisa. El resto del día es tuyo.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- ============ NÚMEROS ============ -->
-<section class="numeros">
-  <div class="numero" data-rev>
-    <span class="numero__v" data-contar="16">0</span>
-    <span class="mono">AÑOS EN PRODUCCIÓN</span>
-  </div>
-  <div class="numero" data-rev>
-    <span class="numero__v" data-contar="100" data-suf="+">0</span>
-    <span class="mono">PROYECTOS ENTREGADOS</span>
-  </div>
-  <div class="numero" data-rev>
-    <span class="numero__v numero__v--texto">Código<br>propio</span>
-    <span class="mono">CERO PLANTILLAS</span>
+<section class="areas" id="areas" aria-labelledby="t-areas">
+  <h2 id="t-areas">¿Qué gestión quieres soltar primero?</h2>
+  <div class="guia" data-linea="areas" id="guia-areas"><span class="asiento"></span><p class="dice" lang="es"></p></div>
+  <div class="areas__cuerpo">
+    <div class="areas__lista" role="tablist" aria-label="Áreas de gestión" id="lista-areas"></div>
+    <div class="areas__panel" role="tabpanel" id="panel-area" tabindex="0" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- ============ SERVICIOS BENTO ============ -->
-<section class="servicios" id="servicios">
-  <p class="eyebrow mono" data-rev>02 — QUÉ HAGO</p>
-  <h2 class="h-seccion" data-rev>Tres cosas,<br>bien hechas</h2>
-
-  <div class="bento">
-    <article class="celda celda--grande" data-rev data-tilt>
-      <span class="celda__n mono">01</span>
-      <h3>Desarrollo web<br>a medida</h3>
-      <p>Sitios y landings escritos a mano en HTML5, CSS3 y JavaScript, o intervenidos a nivel de código sobre WordPress, PrestaShop, Shopify y Jumpseller cuando la plantilla no alcanza para lo que se diseñó.</p>
-      <ul class="tags mono"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>PHP</li><li>Adobe Experience Manager</li></ul>
-    </article>
-
-    <article class="celda" data-rev data-tilt>
-      <span class="celda__n mono">02</span>
-      <h3>E-commerce y cotizadores</h3>
-      <p>Catálogo, ficha, carrito, pasarelas de pago y reglas de envío.</p>
-      <ul class="tags mono"><li>Shopify</li><li>WooCommerce</li><li>PrestaShop</li></ul>
-    </article>
-
-    <article class="celda" data-rev data-tilt>
-      <span class="celda__n mono">03</span>
-      <h3>Automatización</h3>
-      <p>Carro abandonado, postventa, segmentación y agentes de IA que se hacen cargo de lo repetitivo.</p>
-      <ul class="tags mono"><li>Agentes IA</li><li>APIs</li><li>MySQL</li></ul>
-    </article>
-
-    <article class="celda celda--acento" data-rev>
-      <h3>¿Tu caso no está acá?</h3>
-      <p>Escríbeme igual. La primera conversación no se cobra.</p>
-      <a class="celda__link" href="#contacto">HABLEMOS ↗</a>
-    </article>
+<section class="trabajo" id="trabajo" aria-labelledby="t-trabajo">
+  <h2 id="t-trabajo">Trabajo que puedes abrir</h2>
+  <div class="guia" data-linea="trabajo"><span class="asiento"></span><p class="dice" lang="es"></p></div>
+  <div class="obras">
+    <a class="obra obra--grande" href="https://shilefy.cl" target="_blank" rel="noopener">
+      <img src="images/shilefy.jpg" width="760" height="475" loading="lazy" alt="Portada de shilefy.cl">
+      <h3>Shilefy</h3><p>Mi propio negocio: tiendas Shopify con un agente de IA que responde por precios, stock y despacho.</p></a>
+    <a class="obra" href="https://pitbikes.cl" target="_blank" rel="noopener">
+      <img src="images/pitbikes.jpg" width="760" height="475" loading="lazy" alt="Portada de pitbikes.cl">
+      <h3>Pitbikes</h3><p>Tienda completa, de la ficha de producto a la campaña en Meta.</p></a>
+    <a class="obra" href="https://www.peugeot.cl" target="_blank" rel="noopener">
+      <img src="images/peugeot.jpg" width="760" height="475" loading="lazy" alt="Portada de peugeot.cl">
+      <h3>Peugeot Chile</h3><p>Fichas de gama, formularios y agendamiento, sobre Adobe Experience Manager.</p></a>
+    <a class="obra" href="https://www.opel.cl" target="_blank" rel="noopener">
+      <img src="images/opel.jpg" width="760" height="475" loading="lazy" alt="Portada de opel.cl">
+      <h3>Opel Chile</h3><p>Páginas de modelo y cotizadores, sobre Adobe Experience Manager.</p></a>
+    <a class="obra obra--texto" href="https://github.com/icer/fondos-concursables" target="_blank" rel="noopener">
+      <h3>Fondos concursables</h3><p>Herramienta abierta para Claude: revisa una postulación contra las bases del concurso antes de enviarla y ordena las cotizaciones que la respaldan.</p><span>Ver el código en GitHub</span></a>
   </div>
 </section>
 
-<!-- ============ TRABAJO HORIZONTAL ============ -->
-<section class="trabajo" id="trabajo">
-  <div class="trabajo__sticky">
-    <div class="trabajo__cab">
-      <p class="eyebrow mono">03 — TRABAJO PUBLICADO</p>
-      <h2 class="h-seccion">En producción</h2>
-    </div>
-    <div class="carril">
-      <a class="tarjeta" href="https://www.opel.cl" target="_blank" rel="noopener">
-        <div class="tarjeta__foto"><img src="images/opel.jpg" alt="Sitio de Opel Chile" loading="lazy"></div>
-        <div class="tarjeta__top"><span class="mono">AUTOMOTRIZ</span><span class="mono">STELLANTIS</span></div>
-        <h3>Opel Chile</h3>
-        <p>Páginas de modelo, fichas técnicas por versión y cotizadores. Adobe Experience Manager, maquetado a mano.</p>
-        <span class="tarjeta__ir mono">VER SITIO ↗</span>
-      </a>
-
-      <a class="tarjeta" href="https://www.peugeot.cl" target="_blank" rel="noopener">
-        <div class="tarjeta__foto"><img src="images/peugeot.jpg" alt="Sitio de Peugeot Chile" loading="lazy"></div>
-        <div class="tarjeta__top"><span class="mono">AUTOMOTRIZ</span><span class="mono">STELLANTIS</span></div>
-        <h3>Peugeot Chile</h3>
-        <p>Formularios, agendamiento y fichas de gama. Trece años trabajando sobre los sitios del grupo.</p>
-        <span class="tarjeta__ir mono">VER SITIO ↗</span>
-      </a>
-
-      <a class="tarjeta" href="https://shilefy.cl" target="_blank" rel="noopener">
-        <div class="tarjeta__foto"><img src="images/shilefy.jpg" alt="Tienda Shilefy" loading="lazy"></div>
-        <div class="tarjeta__top"><span class="mono">E-COMMERCE</span><span class="mono">2026</span></div>
-        <h3>Shilefy</h3>
-        <p>Tienda Shopify con agente de IA conectado al catálogo. Responde dudas de producto y cierra la venta.</p>
-        <span class="tarjeta__ir mono">VER SITIO ↗</span>
-      </a>
-
-      <article class="tarjeta">
-        <div class="tarjeta__foto"><img src="images/pitbikes.jpg" alt="Catálogo Pitbikes" loading="lazy"></div>
-        <div class="tarjeta__top"><span class="mono">CATÁLOGO</span><span class="mono">2026</span></div>
-        <h3>Pitbikes</h3>
-        <p>Ficha de producto, protocolo de entrega y campaña conectada a Meta. De la foto al pedido.</p>
-        <span class="tarjeta__ir mono">PROYECTO PROPIO</span>
-      </article>
-
-      <article class="tarjeta tarjeta--cta">
-        <h3>El siguiente<br>es el tuyo</h3>
-        <a class="btn" href="#contacto">EMPECEMOS ↗</a>
-      </article>
-    </div>
+<section class="quien" id="quien" aria-labelledby="t-quien">
+  <h2 id="t-quien">Primero entiendo el negocio. Después programo.</h2>
+  <div class="quien__texto">
+    <p>Soy diseñador gráfico y desarrollador. Llevo dieciséis años haciendo web, trece de ellos en los sitios de las marcas de Stellantis en Chile: ahí un formulario caído es una venta perdida.</p>
+    <p>También armé tiendas desde cero, con sus pagos, correos y publicidad. Por eso no te vendo una herramienta suelta: miro la vuelta completa y parto por donde más duele.</p>
+    <div class="guia" data-linea="quien"><span class="asiento"></span><p class="dice" lang="es"></p></div>
   </div>
 </section>
 
-<!-- ============ CONTACTO ============ -->
-<section class="contacto" id="contacto">
-  <p class="eyebrow mono" data-rev>04 — CONTACTO</p>
-  <h2 class="cta-gigante">
-    <span class="linea"><span class="linea__in">HABLEMOS</span></span>
-  </h2>
-  <p class="contacto__sub" data-rev>Cuéntame qué parte de tu negocio te está quitando el tiempo.</p>
-  <a class="btn btn--grande" href="mailto:ivanignacioc@gmail.com" data-rev>ESCRÍBEME <span>↗</span></a>
+<section class="contacto" id="contacto" aria-labelledby="t-contacto">
+  <h2 id="t-contacto">Partamos por una sola cosa.</h2>
+  <p class="bajada" id="contacto-area">Cuéntame qué parte de la gestión te está quitando el tiempo. En 30 minutos vemos si se puede soltar y por dónde partir.</p>
+  <div class="guia" data-linea="contacto"><span class="asiento"></span><p class="dice" lang="es"></p></div>
+  <div class="acciones">
+    <a class="btn" href="https://calendly.com/ivanignacioc/30min">Agendar 30 minutos</a>
+    <a class="enlace" id="correo" href="mailto:ivanignacioc@gmail.com">Escribirme un correo</a>
+  </div>
 </section>
-
 </main>
 
 <footer class="pie">
-  <span class="mono">© 2026 IVÁN CERVANTES</span>
-  <nav class="pie__links mono">
-    <a href="https://www.linkedin.com/in/icervantescerda/" target="_blank" rel="noopener">LINKEDIN</a>
-    <a href="https://github.com/icer" target="_blank" rel="noopener">GITHUB</a>
-  </nav>
-  <span class="mono">SANTIAGO · CHILE</span>
+  <span>Iván Cervantes, Santiago de Chile</span>
+  <span><a href="https://www.linkedin.com/in/icervantescerda/">LinkedIn</a> <a href="https://github.com/icer">GitHub</a></span>
 </footer>
 
-<script src="js/site.js"></script>
+<script src="js/dialogo.js?v=360c"></script>
+<script src="js/site.js?v=360c"></script>
 </body>
 </html>
