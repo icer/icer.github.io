@@ -44,8 +44,8 @@ def boca(mp3):
     n = 320; e = [sum(abs(v) for v in x[i:i + n]) / n for i in range(0, len(x), n)]; tope = sorted(e)[int(len(e) * .95)] or 1
     return [min(9, round(9 * v / tope)) for v in e]
 
-p = argparse.ArgumentParser(); p.add_argument("toma"); p.add_argument("--tono", choices=TONOS); p.add_argument("--usar"); p.add_argument("--idioma", default="es"); p.add_argument("--pausa", type=float, default=1.3); p.add_argument("--salida")
-o = p.parse_args(); lineas = ids(o.idioma); T = trozos(o.toma, o.pausa)
+p = argparse.ArgumentParser(); p.add_argument("toma"); p.add_argument("--tono", choices=TONOS); p.add_argument("--usar"); p.add_argument("--idioma", default="es"); p.add_argument("--pausa", type=float, default=1.3); p.add_argument("--salida"); p.add_argument("--cortes", help="inicio-fin en segundos, separados por coma")
+o = p.parse_args(); lineas = ids(o.idioma); T = [(float(a) - .08, float(b) + .2) for a, b in (c.split("-") for c in o.cortes.split(","))] if o.cortes else trozos(o.toma, o.pausa)
 print(f"{len(T)} frases encontradas, el guion tiene {len(lineas)}")
 for i, (a, b) in enumerate(T, 1): print(f"  {i:2}  {a:6.1f}s  dura {b - a:4.1f}s")
 if not o.tono: sys.exit()
@@ -56,7 +56,7 @@ base = Path(o.salida) if o.salida else RAIZ / "voz" / o.idioma; base.mkdir(paren
 for (k, _), u in zip(lineas, U):
     a, b = T[u]; f = base / f"{k}.mp3"
     ff("-ss", a, "-t", b - a, "-i", o.toma, "-ac", 1, "-ar", 44100, "-af",
-       f"highpass=f=75,afftdn=nr=10:nf=-40,asetrate={44100 * alto:.0f},aresample=44100,atempo={1 / alto:.4f},{eq},"
+       f"highpass=f=75,afftdn=nr=8:nf=-62,asetrate={44100 * alto:.0f},aresample=44100,atempo={1 / alto:.4f},{eq},"
        "equalizer=f=3600:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=3:attack=8:release=160:makeup=2,"
        f"loudnorm=I=-17:TP=-1.5:LRA=7,aresample=44100,afade=t=in:st=0:d=0.04,apad=pad_dur=0.12", "-c:a", "libmp3lame", "-b:a", "96k", f)
     bocas[k] = boca(f)

@@ -4,7 +4,7 @@
    Si una línea no está grabada, la lee la voz del navegador. */
 window.GUIA = {
   idiomas: { es: "Español", en: "English" },
-  grabadas: { es: [], en: [] },
+  grabadas: { es: ["inicio", "todo", "ordenar", "conectar", "soltar", "areas", "marketing", "ventas", "cotizaciones", "cobros", "clientes", "reportes", "trabajo", "quien", "contacto"], en: [] },
   lineas: {
     inicio:       { es: "Hola, soy Giro. Te acompaño en esta vuelta. Es cortita.",
                     en: "Hi, I'm Giro. I'll walk you around. It's a short loop." },
