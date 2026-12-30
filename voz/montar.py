@@ -3,7 +3,7 @@
 
   python3 voz/montar.py toma.m4a                 # corta y muestra las frases encontradas
   python3 voz/montar.py toma.m4a --tono cine     # corta, filtra y monta
-  --tono    natural | cine | giro
+  --tono    cercano | natural | cine | giro   (cercano reescribe melodía y ritmo, ver melodia.py)
   --usar    qué trozos usar, en orden de guion, si hubo repeticiones: 1,2,4,5...
   --idioma  es (por defecto) | en
 """
@@ -14,6 +14,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 # Tono: cambio de altura de la voz (1 = igual) y ecualización propia
 TONOS = {
+    "cercano": (1.00, "equalizer=f=160:t=q:w=1:g=1.5,equalizer=f=330:t=q:w=1.1:g=-2.5,equalizer=f=5200:t=q:w=1:g=1.5,deesser=i=.35"),
     "natural": (1.00, "equalizer=f=180:t=q:w=1:g=1.5"),
     "cine":    (0.93, "equalizer=f=130:t=q:w=.9:g=4,equalizer=f=420:t=q:w=1.2:g=-2.5,aecho=.9:.5:23|41:.10|.06"),
     "giro":    (1.07, "equalizer=f=900:t=q:w=1.4:g=2,equalizer=f=2400:t=q:w=1.5:g=2.5,aecho=.9:.6:9|17:.16|.09"),
@@ -37,6 +38,19 @@ def trozos(toma, pausa):
     ter = [0.0] + [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
     return [(max(0, a - .08), min(fin, b + .18)) for a, b in zip(ter, ini) if b - a > .45]
 
+def melodia(toma, a, b, texto, cierre, salida):
+    import numpy as np
+    from melodia import convertir
+    with tempfile.NamedTemporaryFile(suffix=".wav") as t:
+        ff("-ss", a, "-t", b - a, "-i", toma, "-ac", 1, "-ar", 44100, "-af", "highpass=f=75,afftdn=nr=10:nf=-62", t.name)
+        with wave.open(t.name) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
+    y, _ = convertir(x, 44100, len(texto.split()), cierre)
+    y = np.int16(np.clip(y / max(1e-6, abs(y).max()) * .8, -1, 1) * 32767)
+    with wave.open(salida, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes(y.tobytes())
+
+# Frases que invitan: cierran hacia arriba (semitonos)
+CIERRE = {"inicio": 2.5, "areas": 1.5, "trabajo": 1.5, "contacto": 2.0}
+
 def boca(mp3):
     with tempfile.NamedTemporaryFile(suffix=".wav") as t:
         ff("-i", mp3, "-ac", 1, "-ar", 8000, t.name)
@@ -53,9 +67,11 @@ U = [int(x) - 1 for x in o.usar.split(",")] if o.usar else list(range(len(T)))
 if len(U) != len(lineas): sys.exit("No calzan: indica --usar con los trozos correctos.")
 alto, eq = TONOS[o.tono]
 base = Path(o.salida) if o.salida else RAIZ / "voz" / o.idioma; base.mkdir(parents=True, exist_ok=True); bocas = {}
-for (k, _), u in zip(lineas, U):
-    a, b = T[u]; f = base / f"{k}.mp3"
-    ff("-ss", a, "-t", b - a, "-i", o.toma, "-ac", 1, "-ar", 44100, "-af",
+for (k, texto), u in zip(lineas, U):
+    a, b = T[u]; f = base / f"{k}.mp3"; fuente = ["-ss", a, "-t", b - a, "-i", o.toma]
+    if o.tono == "cercano":
+        tmp = tempfile.NamedTemporaryFile(suffix=".wav"); melodia(o.toma, a, b, texto, CIERRE.get(k, 0), tmp.name); fuente = ["-i", tmp.name]
+    ff(*fuente, "-ac", 1, "-ar", 44100, "-af",
        f"highpass=f=75,afftdn=nr=8:nf=-62,asetrate={44100 * alto:.0f},aresample=44100,atempo={1 / alto:.4f},{eq},"
        "equalizer=f=3600:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=3:attack=8:release=160:makeup=2,"
        f"loudnorm=I=-17:TP=-1.5:LRA=7,aresample=44100,afade=t=in:st=0:d=0.04,apad=pad_dur=0.12", "-c:a", "libmp3lame", "-b:a", "96k", f)

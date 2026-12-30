@@ -111,11 +111,12 @@ html:not(.gl) .iris,html:not(.gl) #lienzo,.gl #rueda{display:none}
 
 .quien{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,8vw,130px);padding-top:0;align-items:center}
 .quien__izq{display:grid;gap:36px}
-.copiloto{margin:0;justify-self:center;width:100%;max-width:480px}
-.copiloto__marco{position:relative;display:block;border-radius:34px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 50px 70px -36px #16233f8c,0 6px 14px #16233f26}
+.copiloto{position:relative;margin:0;justify-self:center;width:100%;max-width:520px;display:grid}
+.copiloto__retrato{grid-area:1/1;width:100%;height:auto;border-radius:34px;box-shadow:0 50px 70px -36px #16233f8c,0 6px 14px #16233f26}
+.copiloto__marco{grid-area:1/1;align-self:end;justify-self:start;width:42%;margin:0 0 -56px -56px;border:6px solid var(--papel);position:relative;display:block;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 50px 70px -36px #16233f8c,0 6px 14px #16233f26}
 .copiloto video{width:100%;height:100%;object-fit:cover;display:block}
-.copiloto button{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#fffffff2;font:700 .95rem var(--titulo)}
-.copiloto figcaption{margin-top:18px;font:500 1.15rem/1.35 var(--titulo)}
+.copiloto button{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:#16233fd9;color:#fff;font:700 .95rem var(--titulo)}
+.copiloto figcaption{margin:20px 0 0 calc(42% - 34px);font:500 1.15rem/1.35 var(--titulo)}
 .quien__texto{display:grid;gap:22px;max-width:56ch}
 .contacto{position:relative;z-index:5;min-height:100svh;align-content:center;display:grid;gap:30px;justify-items:start}
 .contacto h2{font-size:clamp(2.6rem,7vw,6rem);max-width:12ch}
@@ -142,6 +143,7 @@ html:not(.gl) .iris,html:not(.gl) #lienzo,.gl #rueda{display:none}
 
   .pasos li{min-height:62svh;justify-content:flex-end;padding-bottom:40px}
   .dice{font-size:1.1rem}.guia{gap:14px;width:100%}
+  .copiloto__marco{margin:0 0 -44px -10px;border-width:5px}.copiloto figcaption{margin-left:calc(42% + 8px);font-size:1.05rem}
   .areas__cuerpo,.quien{grid-template-columns:1fr}
   .areas__lista{grid-template-columns:1fr 1fr;gap:4px 12px}.areas__lista button{font-size:1.45rem;padding:12px 0}
   .areas__lista button[aria-selected=true]{translate:0 0;text-decoration:underline;text-underline-offset:7px}
