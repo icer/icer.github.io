@@ -1,14 +1,13 @@
 # icer.github.io
 
-Sitio personal de Iván Cervantes: asesoría para usar la IA como herramienta que conecta, crea y deja el control en tus manos.
+Sitio personal de Iván Cervantes: asesoría en IA para negocios que venden por WhatsApp.
 HTML, CSS y JavaScript sin dependencias ni compilación.
 
-- `js/dialogo.js`: todo lo que dice Giro, el guía, en cada idioma. Se edita solo ahí.
-- `voz/es` y `voz/en`: los audios. El nombre del archivo es el id de la línea (`inicio.mp3`).
-  Al agregar uno, suma su id a `grabadas` en `js/dialogo.js`. Si el idioma ya tiene audios, una línea sin grabar sale solo escrita. Si no tiene ninguno, la lee la voz del navegador.
-- `js/escena.js`: motor 3D mínimo (WebGL, sin librerías). `js/film.js`: el aro de acero, del retrato a la rueda.
-- `js/site.js`: guía, recorrido con voz y mesa de aprobación. `AREAS` tiene las seis piezas: atraer, responder, cotizar, cobrar, cuidar y medir. Sin WebGL usa la rueda plana.
-- Movimiento base: cada bloque sube 48 px y frena largo (`.espera` y `--curva` en `css/site.css`). La rueda del mouse tiene inercia. Con «reducir movimiento» activado, todo queda quieto.
-- `voz/montar.py toma.m4a --tono cine`: corta la toma en frases, aplica el tono (`natural`, `cine`, `giro`) y la monta. Con `--solo crear,mandar` monta esas líneas y conserva las demás.
+- `index.html`: todos los textos. El relato va de lo desordenado a lo listo para aprobar, y sus cuatro grupos (Atiende, Cotiza, Cobra, Ordena) son los mismos de shilefy.cl.
+- `js/nube.js`: la nube de luz (WebGL, sin librerías). Cada lugar de la página la llama con `data-nube="forma"`; hay `orbe`, `polvo`, `globo`, `hoja`, `moneda`, `barras`, `silueta` y `visto`. `data-escala` cambia el tamaño y `data-luz` el brillo. Si el equipo no da abasto, baja la cantidad de puntos y mantiene la velocidad.
+- `js/site.js`: el ejemplo de cotización paso a paso, los botones de aprobar y la rueda del mouse con inercia.
+- `css/site.css`: el color tiene significado. Coral es lo que hace la IA; celeste (azul sobre papel) es lo que decide la persona.
+- Con «reducir movimiento» activado todo queda quieto. Sin WebGL queda un resplandor en lugar de la nube.
+- No se usan fotos de Iván: cuando hace falta una persona, va la silueta de luz.
 
 Para verlo en local: `python3 -m http.server 4361`

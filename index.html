@@ -3,220 +3,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iván Cervantes | Asesoría en IA para tu negocio</title>
-<meta name="description" content="Asesoría uno a uno para usar la inteligencia artificial como herramienta: conecta lo que ya tienes, crea lo que te falta y deja el control en tus manos. Santiago de Chile.">
-<meta name="theme-color" content="#111216">
+<title>Iván Cervantes | Asesoría en IA para negocios que venden por WhatsApp</title>
+<meta name="description" content="Tomo los mensajes, precios y pagos que tienes sueltos y los convierto en trabajo listo para aprobar. La IA conecta y crea; tú decides qué sale. Santiago de Chile.">
+<meta name="theme-color" content="#160810">
 <link rel="canonical" href="https://icer.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
-<meta property="og:title" content="La IA trabaja. Tú mandas.">
-<meta property="og:description" content="Asesoría uno a uno para que la IA conecte, cree y espere tu aprobación. Iván Cervantes, Santiago de Chile.">
-<meta property="og:image" content="https://icer.github.io/images/og.jpg">
+<meta property="og:title" content="Asesoría en IA para negocios que venden por WhatsApp">
+<meta property="og:description" content="Tus mensajes sueltos, convertidos en trabajo listo para aprobar. Iván Cervantes, Santiago de Chile.">
+<meta property="og:image" content="https://icer.github.io/images/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://icer.github.io/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111216'/><circle cx='16' cy='16' r='8.5' fill='none' stroke='%23F2F2F0' stroke-width='4'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23160810'/><path d='M8 16.5l5.4 5.4L24 11' fill='none' stroke='%23FF9A7A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=no8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=ve4">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Iván Cervantes","url":"https://icer.github.io/","image":"https://icer.github.io/images/ivan-estudio.jpg","jobTitle":"Asesor en inteligencia artificial para negocios, desarrollador y diseñador gráfico","address":{"@type":"PostalAddress","addressLocality":"Santiago","addressCountry":"CL"},"worksFor":{"@type":"Organization","name":"Shilefy","url":"https://shilefy.cl"},"knowsAbout":["Agentes de inteligencia artificial","Model Context Protocol (MCP)","Claude","Automatización con n8n","Cloudflare Workers","Shopify","Adobe Experience Manager","Meta Ads","Diseño gráfico"],"sameAs":["https://github.com/icer","https://www.linkedin.com/in/icervantescerda/","https://shilefy.cl"]}
+{"@context":"https://schema.org","@type":"Person","name":"Iván Cervantes","url":"https://icer.github.io/","jobTitle":"Asesor en inteligencia artificial para negocios, desarrollador y diseñador gráfico","address":{"@type":"PostalAddress","addressLocality":"Santiago","addressCountry":"CL"},"worksFor":{"@type":"Organization","name":"Shilefy","url":"https://shilefy.cl"},"sameAs":["https://github.com/icer","https://www.linkedin.com/in/icervantescerda/"]}
 </script>
 </head>
 <body>
-<div class="fondo" aria-hidden="true"></div>
-<canvas id="lienzo" aria-hidden="true"></canvas>
-<div class="rotulos" aria-hidden="true"></div>
+<canvas id="nube" aria-hidden="true"></canvas>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
+<a class="aviso" href="https://shilefy.cl/products/administra-tu-tienda-desde-cualquier-ia" target="_blank" rel="noopener"><b>En prueba</b> Tu tienda, desde cualquier IA</a>
 <header class="tope">
-  <div class="tope__izq">
-    <a class="marca" href="#inicio">Iván Cervantes</a>
-    <nav class="tope__nav" aria-label="Secciones">
-      <a href="#piezas"><span><i data-t="Qué resuelvo">Qué resuelvo</i></span></a>
-      <a href="#asesoria"><span><i data-t="Asesoría">Asesoría</i></span></a>
-      <a href="#habilidades"><span><i data-t="Habilidades">Habilidades</i></span></a>
-      <a href="#trabajo"><span><i data-t="Trabajo">Trabajo</i></span></a>
-    </nav>
-  </div>
-  <div class="control" role="group" aria-label="Guía Giro">
-    <button type="button" id="voz" aria-pressed="false"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span><span id="voz-texto">Voz</span></button>
-    <div class="idiomas" id="idiomas" role="group" aria-label="Idioma del guía"></div>
-  </div>
-  <a class="tope__agenda" href="#contacto">Conversemos</a>
+  <a class="marca" href="#inicio">Iván Cervantes</a>
+  <nav aria-label="Secciones">
+    <a href="#usos">Qué resuelve</a>
+    <a href="#partir">Por dónde partir</a>
+    <a href="#prueba">Trabajo</a>
+    <a href="#habilidades">Habilidades</a>
+  </nav>
+  <a class="btn btn--chico" href="https://calendly.com/ivanignacioc/30min">Agendar</a>
 </header>
-
-<!-- Giro: el aro rueda, la cara se queda derecha -->
-<button type="button" class="giro" id="giro" aria-label="Giro, el guía. Toca para repetir la frase">
-  <svg viewBox="0 0 100 100" aria-hidden="true">
-    <g class="giro__aro"><circle cx="50" cy="50" r="39" fill="#F2F2F0" stroke="#55565C" stroke-width="17"/><path d="M50 11a39 39 0 0 1 33.8 19.5" fill="none" stroke="#C9C9C6" stroke-width="17"/></g>
-    <g class="giro__cara" fill="#111216"><g class="giro__ojos"><ellipse cx="40" cy="46" rx="4.4" ry="6.2"/><ellipse cx="60" cy="46" rx="4.4" ry="6.2"/></g><path class="giro__boca" d="M42 57.5h16a8 7 0 0 1-16 0z"/></g>
-  </svg>
-</button>
 
 <main id="contenido">
 
 <section class="inicio" id="inicio">
- <div class="inicio__escena">
-  <div class="inicio__marco"><div class="inicio__luz"></div><img class="inicio__foto" src="images/ivan-estudio.webp" width="1080" height="1080" fetchpriority="high" alt="Iván Cervantes, de frente, en blanco y negro"></div>
-  <div class="inicio__texto">
-    <h1><span class="linea"><span>La IA trabaja.</span></span> <span class="linea" style="--i:1"><span>Tú mandas.</span></span></h1>
-    <div class="inicio__pie">
-      <p class="bajada">Soy Iván Cervantes. Te asesoro uno a uno para usar la inteligencia artificial como herramienta: que conecte lo que ya tienes, cree lo que te falta y te deje el control.</p>
-      <div class="guia" data-linea="inicio" style="--i:1"><span class="asiento"></span><p class="dice" lang="es"></p></div>
-      <div class="acciones" style="--i:2">
-        <button type="button" class="btn" id="partir">Recorrer con voz</button>
-        <a class="enlace" href="https://calendly.com/ivanignacioc/30min">Agendar 30 minutos</a>
-      </div>
-    </div>
-  </div>
- </div>
-</section>
-
-<section class="vuelta" id="vuelta" aria-labelledby="t-vuelta">
-  <div class="vuelta__cuerpo">
-    <div class="vuelta__fija">
-      <div class="rueda__hueco">
-      <svg id="rueda" viewBox="0 0 600 600" role="img" aria-label="Seis piezas del negocio que hoy dependen de ti, que la IA conecta en un círculo y que terminan bajo tu mando"></svg>
-      </div>
-      <div class="guia" data-linea="todo" id="guia-vuelta"><span class="asiento"></span><p class="dice" lang="es"></p></div>
-    </div>
-    <div class="vuelta__texto">
-    <h2 id="t-vuelta">Conecta, crea y espera tu orden</h2>
-    <ol class="pasos">
-      <li data-paso="0" data-dice="todo"><h3>Hoy todo pasa por ti</h3><p>Respondes, cotizas, cobras, publicas y armas el informe. El negocio avanza a la velocidad de tu agenda.</p></li>
-      <li data-paso="1" data-dice="ordenar"><h3>Antes de la IA, orden</h3><p>Miramos cómo se hace cada cosa de verdad: qué entra, qué sale, quién responde y qué sobra. De ahí salen las reglas que la IA va a seguir.</p></li>
-      <li data-paso="2" data-dice="conectar"><h3>La IA conecta</h3><p>WhatsApp, tu tienda, las planillas, los pagos y las boletas comparten la misma información. Un dato se escribe una sola vez.</p></li>
-      <li data-paso="3" data-dice="crear"><h3>La IA crea</h3><p>Con esa información prepara respuestas, cotizaciones, publicaciones y reportes. También la página, la tienda o la herramienta que te falta.</p></li>
-      <li data-paso="4" data-dice="mandar"><h3>Tú controlas</h3><p>La IA deja el trabajo listo y espera. Tú apruebas, corriges o la detienes, y cada cambio queda anotado con fecha y hora.</p></li>
-    </ol>
-    <div class="salida" aria-hidden="true"></div>
-    </div>
+  <div class="inicio__nube" data-nube="orbe" data-escala="1.02"></div>
+  <h1>Asesoría en IA para negocios que venden por WhatsApp</h1>
+  <div class="inicio__pie">
+    <p>Tomo los mensajes, precios y pagos que tienes sueltos y los convierto en trabajo listo para aprobar. La IA conecta y crea. Tú decides qué sale.</p>
+    <div class="acciones"><a class="btn" href="https://calendly.com/ivanignacioc/30min">Agendar 30 minutos</a><a class="enlace" href="#ejemplo">Ver un ejemplo</a></div>
   </div>
 </section>
 
-<section class="piezas" id="piezas" aria-labelledby="t-piezas">
-  <div class="piezas__cabeza">
-    <h2 id="t-piezas">¿Qué quieres dejar de hacer a mano?</h2>
-    <div class="guia" data-linea="areas" id="guia-areas"><span class="asiento"></span><p class="dice" lang="es"></p></div>
-  </div>
-  <div class="piezas__cuerpo">
-    <div class="piezas__lista" role="tablist" aria-label="Piezas del negocio" aria-orientation="vertical" id="lista-areas"></div>
-    <div class="mesa">
-      <div class="mesa__ficha" role="tabpanel" id="panel-area" tabindex="0"></div>
-      <div class="mesa__registro"><h3>Registro</h3><ol id="registro" aria-live="polite"><li class="vacio">Todavía no apruebas nada. Por eso tampoco ha pasado nada.</li></ol></div>
-      <p class="mesa__nota">Pruébalo: es una demostración con nombres y montos inventados.</p>
-    </div>
-  </div>
+<section class="nombres" aria-label="Trabajo publicado">
+  <p>Dieciséis años haciendo web. Esto está publicado y lo puedes abrir.</p>
+  <ul>
+    <li><a href="https://shilefy.cl" target="_blank" rel="noopener">Shilefy</a></li>
+    <li><a href="https://pitbikes.cl" target="_blank" rel="noopener">Pitbikes</a></li>
+    <li><a href="https://www.peugeot.cl" target="_blank" rel="noopener">Peugeot Chile</a></li>
+    <li><a href="https://www.opel.cl" target="_blank" rel="noopener">Opel Chile</a></li>
+  </ul>
 </section>
 
-<section class="asesoria" id="asesoria" aria-labelledby="t-asesoria">
-  <h2 id="t-asesoria">Asesoría uno a uno, con tu negocio sobre la mesa</h2>
-  <div class="modos">
-    <article><figure><img src="images/aprende.webp" width="1200" height="900" loading="lazy" alt="Una esfera blanca al centro de un aro de acero"></figure><h3>Aprende a usarla</h3><p>Trabajamos con tus propios casos: cómo pedirle las cosas, cómo revisar lo que entrega y qué no pasarle nunca.</p><p class="queda"><b>Te quedas con</b> tus instrucciones guardadas, listas para repetir sin mí.</p></article>
-    <article><figure><img src="images/conecta.webp" width="1200" height="900" loading="lazy" alt="Tres aros de acero enlazados"></figure><h3>Conecta lo que tienes</h3><p>Elegimos una sola tarea, la que más tiempo te quita, y la dejamos andando con las apps que ya usas.</p><p class="queda"><b>Te quedas con</b> una pieza funcionando y la guía de qué hace y cómo se apaga.</p></article>
-    <article><figure><img src="images/crea.webp" width="1200" height="900" loading="lazy" alt="Piezas blancas que nacen de un aro de acero"></figure><h3>Crea lo que falta</h3><p>Una página, una tienda, un agente que atienda o un reporte que llegue solo, hechos a la medida de cómo vendes.</p><p class="queda"><b>Te quedas con</b> todo en cuentas a tu nombre.</p></article>
-  </div>
-  <div class="llaves">
-    <h3>Las llaves quedan en tu mano</h3>
-    <ul>
-      <li>Precios, cobros y propuestas esperan tu aprobación.</li>
-      <li>Tus claves las escribes tú. No las pido por chat, correo ni WhatsApp.</li>
-      <li>Me quitas el acceso cuando quieras.</li>
-      <li>Si un día sigues sin mí, todo queda funcionando.</li>
+<section class="fuga" id="fuga">
+  <div class="fuga__fija" data-nube="polvo" data-luz=".75">
+    <h2>Tu negocio contesta, cotiza y cobra todos los días, <em>pero casi todo queda enterrado en el chat.</em></h2>
+    <ul class="sueltos" aria-label="Mensajes que se pierden">
+      <li><b>¿Precio?</b><span>22:04, sin responder</span></li>
+      <li><b>Lo pienso y te aviso</b><span>Hace nueve días</span></li>
+      <li><b>¿Me haces la cotización?</b><span>Se arma a mano</span></li>
+      <li><b>Ya te transferí</b><span>Falta revisar el banco</span></li>
+      <li><b>¿Despachan a Temuco?</b><span>Tercera vez esta semana</span></li>
+      <li><b>¿Por qué anuncio llegó?</b><span>Sin dato</span></li>
     </ul>
-    <p>Cuando hay que instalar el sistema completo y mantenerlo mes a mes, lo hago con <a href="https://shilefy.cl" target="_blank" rel="noopener">Shilefy</a>, mi empresa.</p>
   </div>
 </section>
 
-<section class="habilidades" id="habilidades" aria-labelledby="t-habilidades">
-  <h2 id="t-habilidades">Lo que sé hacer y dónde se comprueba</h2>
-  <div class="grupos">
-    <div class="grupo"><h3>Conectar</h3><ul>
-      <li><b>Agentes de IA que atienden clientes</b><a href="https://shilefy.cl" target="_blank" rel="noopener">Habla con Shile-hi en shilefy.cl</a></li>
-      <li><b>Servidores MCP: Claude o Gemini administran una tienda</b><a href="https://shilefy.cl/products/administra-tu-tienda-desde-cualquier-ia" target="_blank" rel="noopener">Shilefy Tienda IA, en grupo piloto</a></li>
-      <li><b>Automatización con n8n y Cloudflare Workers</b><span>El chat de Shilefy corre sobre un Worker propio</span></li>
-      <li><b>Pagos, envíos y boletas de Chile</b><a href="https://shilefy.cl/pages/precios" target="_blank" rel="noopener">Webpay, Mercado Pago, Flow y Bsale</a></li>
-    </ul></div>
-    <div class="grupo"><h3>Crear</h3><ul>
-      <li><b>Desarrollo con Claude Code</b><a href="https://github.com/icer/icer.github.io" target="_blank" rel="noopener">El código de esta página</a></li>
-      <li><b>Tiendas Shopify, WooCommerce y Jumpseller</b><a href="https://pitbikes.cl" target="_blank" rel="noopener">pitbikes.cl</a></li>
-      <li><b>Sitios corporativos en Adobe Experience Manager</b><a href="https://www.peugeot.cl" target="_blank" rel="noopener">peugeot.cl</a></li>
-      <li><b>JavaScript, TypeScript, PHP y WordPress</b><span>Dieciséis años haciendo web</span></li>
-      <li><b>Diseño, 3D y animación en el navegador</b><span>El aro de esta página, sin librerías</span></li>
-    </ul></div>
-    <div class="grupo"><h3>Controlar</h3><ul>
-      <li><b>Permisos y aprobación por cada cambio</b><span>Solo lectura por defecto, código para confirmar</span></li>
-      <li><b>Instrucciones a medida (skills) para Claude</b><a href="https://github.com/icer/fondos-concursables" target="_blank" rel="noopener">fondos-concursables, código abierto</a></li>
-      <li><b>Campañas en Meta medidas anuncio por anuncio</b><span>Las de Pitbikes</span></li>
-      <li><b>Aparecer en Google y en las respuestas de IA</b><span>Textos y datos estructurados de shilefy.cl</span></li>
-    </ul></div>
+<section class="cambio" id="ejemplo">
+  <div class="cambio__fija">
+    <h2>Un mensaje entra desordenado y sale como cotización, lista para tu visto bueno</h2>
+    <div class="mesa">
+      <div class="entra">
+        <p class="rotulo">Llega por WhatsApp, 22:14</p>
+        <p class="globo">hola! queda la <mark data-p="1">moto roja</mark>?? cuanto me sale con <mark data-p="3">despacho a temuco</mark> y si hacen <mark data-p="4">factura</mark></p>
+        <ol class="apps">
+          <li data-p="1"><b>Shopify</b> busca el producto y el precio</li>
+          <li data-p="2"><b>Shopify</b> confirma el stock</li>
+          <li data-p="3"><b>Tu courier</b> calcula el despacho</li>
+          <li data-p="4"><b>Bsale</b> arma la cotización con tu formato</li>
+          <li data-p="5"><b>Mercado Pago</b> agrega el link de pago</li>
+        </ol>
+      </div>
+      <div class="mesa__nube" data-nube="globo" data-escala=".94"></div>
+      <article class="hoja" aria-label="Cotización de ejemplo">
+        <header><b>Cotización</b><span>N.º 187</span></header>
+        <dl>
+          <div data-p="1"><dt>Producto</dt><dd>Moto 49 cc, roja</dd></div>
+          <div data-p="1"><dt>Precio</dt><dd>$300.000</dd></div>
+          <div data-p="2"><dt>Stock</dt><dd>Quedan 2</dd></div>
+          <div data-p="3"><dt>Despacho a Temuco</dt><dd>$25.000</dd></div>
+          <div data-p="4"><dt>Neto</dt><dd>$273.109</dd></div>
+          <div data-p="4"><dt>IVA 19 %</dt><dd>$51.891</dd></div>
+          <div data-p="5" class="hoja__total"><dt>Total, con link de pago</dt><dd>$325.000</dd></div>
+        </dl>
+        <div class="hoja__pie" data-p="5" aria-live="polite">
+          <p id="estado">Nada sale hasta que tú lo apruebas.</p>
+          <div class="acciones"><button type="button" class="btn" id="aprobar">Aprobar y enviar</button><button type="button" class="btn btn--linea" id="corregir">Corregir</button></div>
+        </div>
+      </article>
+    </div>
+    <p class="nota">Ejemplo con datos inventados. Es el flujo que se arma en un proyecto y se ajusta a cómo vendes.</p>
   </div>
 </section>
 
-<section class="trabajo" id="trabajo" aria-labelledby="t-trabajo">
-  <div class="trabajo__cabeza">
-    <h2 id="t-trabajo">Trabajo que puedes abrir</h2>
-    <div class="guia" data-linea="trabajo"><span class="asiento"></span><p class="dice" lang="es"></p></div>
+<section class="usos" id="usos">
+  <article class="uso">
+    <div class="uso__texto">
+      <p class="rotulo">Atiende</p>
+      <h2>Responde aunque estés durmiendo</h2>
+      <p>Un agente contesta precio, stock y despacho con los datos reales de tu negocio, y te pasa lo que necesita una persona.</p>
+      <p class="dato"><b>De 12 a 4 horas</b> al mes en consultas repetidas</p>
+      <p class="con">Con Shilefy: <a href="https://shilefy.cl/products/agente-de-ia-para-tu-tienda" target="_blank" rel="noopener">agente de IA</a> y <a href="https://shilefy.cl/products/conexion-con-redes-sociales" target="_blank" rel="noopener">conexión con redes sociales</a></p>
+    </div>
+    <div class="uso__vista"><div class="forma" data-nube="globo" data-escala="1.05"></div>
+      <div class="chat ficha">
+        <p class="el">¿Tienen la polera verde en M?</p>
+        <p class="yo">Sí, queda en M. Cuesta $19.990 y si la pides hoy sale mañana.</p>
+        <p class="el">¿Y si no me queda?</p>
+        <p class="yo">La cambias sin problema. Te dejo los pasos, o te paso con una persona si prefieres.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="uso uso--rev">
+    <div class="uso__texto">
+      <p class="rotulo">Cotiza</p>
+      <h2>Cotiza en minutos, no mañana</h2>
+      <p>La cotización sale con tu formato y tus precios. Si el cliente no contesta, a los dos días recibe un recordatorio amable. Y tu ficha de producto responde antes de que pregunten.</p>
+      <p class="dato"><b>De 10 a 2 horas</b> al mes armando cotizaciones</p>
+      <p class="con">Con Shilefy: <a href="https://shilefy.cl/pages/precios" target="_blank" rel="noopener">packs de tienda</a>, <a href="https://shilefy.cl/products/fichas-de-producto-con-seo-lote-de-10" target="_blank" rel="noopener">fichas con SEO</a> y <a href="https://shilefy.cl/products/auditoria-de-tienda-shopify" target="_blank" rel="noopener">auditoría</a></p>
+    </div>
+    <div class="uso__vista"><div class="forma" data-nube="hoja" data-escala="1.08"></div>
+      <div class="ficha taza">
+        <p class="rotulo">Antes</p><p>Taza linda</p>
+        <p class="rotulo">Después</p>
+        <dl><div><dt>Taza de gres</dt><dd>350 ml</dd></div><div><dt>Microondas</dt><dd>Sí</dd></div><div><dt>Lavavajillas</dt><dd>Sí</dd></div></dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="uso">
+    <div class="uso__texto">
+      <p class="rotulo">Cobra</p>
+      <h2>Cobra sin perseguir a nadie</h2>
+      <p>El pago se confirma solo, la boleta sale con él y tú recibes el aviso para despachar. La plata llega directo a tu cuenta.</p>
+      <p class="dato"><b>De 2 horas a 30 minutos</b> al mes confirmando pagos y emitiendo boletas</p>
+      <p class="con">Con Shilefy: <a href="https://shilefy.cl/products/configuracion-de-pago-chileno" target="_blank" rel="noopener">pago chileno</a> y <a href="https://shilefy.cl/products/boleta-electronica-sii" target="_blank" rel="noopener">boleta electrónica SII</a></p>
+    </div>
+    <div class="uso__vista"><div class="forma" data-nube="moneda"></div>
+      <div class="ficha">
+        <p class="rotulo">Pago recibido, boleta emitida</p>
+        <dl><div><dt>Neto</dt><dd>$16.798</dd></div><div><dt>IVA 19 %</dt><dd>$3.192</dd></div><div class="hoja__total"><dt>Total</dt><dd>$19.990</dd></div></dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="uso uso--rev">
+    <div class="uso__texto">
+      <p class="rotulo">Ordena</p>
+      <h2>Mira el mes en una sola página</h2>
+      <p>Qué entró, qué falta cobrar y qué anuncio vendió. Y si quieres cambiar un precio, lo pides conversando y lo confirmas con tu código.</p>
+      <p class="dato"><b>De 4 horas a 30 minutos</b> al mes preparando el reporte</p>
+      <p class="con">Con Shilefy: <a href="https://shilefy.cl/products/administra-tu-tienda-desde-cualquier-ia" target="_blank" rel="noopener">tu tienda desde cualquier IA</a>, en prueba, y <a href="https://shilefy.cl/products/capacitacion-1-1" target="_blank" rel="noopener">capacitación 1 a 1</a></p>
+    </div>
+    <div class="uso__vista"><div class="forma" data-nube="barras"></div>
+      <div class="chat ficha" id="orden">
+        <p class="el">Baja el polerón a $19.990</p>
+        <p class="yo">Pasaría de $24.990 a $19.990. Para confirmar, usa tu código.</p>
+        <button type="button" class="btn btn--chico" id="codigo">Confirmar con 4821</button>
+      </div>
+    </div>
+  </article>
+  <p class="nota">Horas estimadas para un negocio con 120 consultas, 40 cotizaciones y 10 ventas al mes. En la primera reunión se rehacen con tus datos.</p>
+</section>
+
+<section class="partir" id="partir">
+  <h2>Partimos por donde más te duele</h2>
+  <div class="partir__lista" data-nube="polvo" data-luz=".32">
+    <article><h3>No tengo dónde mostrar</h3><p><b>Partimos con</b> una web que muestra precio y stock y lleva a WhatsApp.</p><p><b>Después sumamos</b> anuncios, link de pago y boleta automática.</p></article>
+    <article><h3>Me faltan clientes</h3><p><b>Partimos con</b> campañas en Meta con presupuesto acotado y medición por anuncio.</p><p><b>Después sumamos</b> un agente que responde a toda hora y seguimiento de interesados.</p></article>
+    <article><h3>Vendo, pero es un desorden</h3><p><b>Partimos con</b> cotización, link de pago y lista de lo que falta cobrar.</p><p><b>Después sumamos</b> historial de clientes y reporte semanal.</p></article>
+  </div>
+</section>
+
+<section class="prueba" id="prueba">
+  <div class="caso">
+    <div>
+      <p class="rotulo">Pitbikes, mi propia tienda de motos</p>
+      <h2>Lo probé primero con lo mío</h2>
+      <p>Medir cada anuncio, mover la plata al que rinde y cerrar por WhatsApp. En un mes vendió dos motos: pocas, pero el método quedó probado.</p>
+    </div>
+    <div class="clics">
+      <p class="rotulo">Costo por clic en cada campaña</p>
+      <ol><li style="--a:1"><b>$83</b><span>Reserva</span></li><li style="--a:.843"><b>$70</b><span>Rebaja</span></li><li style="--a:.434"><b>$36</b><span>Últimas 3</span></li></ol>
+      <p class="nota">Cuenta de Pitbikes en Meta, 27-11 al 24-12-2026. 37.433 personas alcanzadas y 901 clics hacia la web.</p>
+    </div>
   </div>
   <div class="obras">
-    <a class="obra obra--grande" href="https://shilefy.cl" target="_blank" rel="noopener">
-      <span class="obra__marco"><img src="images/shilefy-g.webp" width="1600" height="1000" loading="lazy" alt="Portada de shilefy.cl"></span>
-      <h3>Shilefy</h3><p>Mi empresa. Instala IA que atiende, cotiza, cobra y ordena dentro de las herramientas que cada negocio ya usa.</p></a>
-    <a class="obra obra--grande" href="https://pitbikes.cl" target="_blank" rel="noopener">
-      <span class="obra__marco"><img src="images/pitbikes-g.webp" width="1600" height="1000" loading="lazy" alt="Portada de pitbikes.cl"></span>
-      <h3>Pitbikes</h3><p>Tienda completa, de la ficha de producto a la campaña en Meta y el cierre por WhatsApp.</p></a>
-    <a class="obra" href="https://www.peugeot.cl" target="_blank" rel="noopener">
-      <span class="obra__marco"><img src="images/peugeot.jpg" width="760" height="475" loading="lazy" alt="Portada de peugeot.cl"></span>
-      <h3>Peugeot Chile</h3><p>Fichas de gama, formularios y agendamiento, sobre Adobe Experience Manager.</p></a>
-    <a class="obra" href="https://www.opel.cl" target="_blank" rel="noopener">
-      <span class="obra__marco"><img src="images/opel.jpg" width="760" height="475" loading="lazy" alt="Portada de opel.cl"></span>
-      <h3>Opel Chile</h3><p>Páginas de modelo y cotizadores, sobre Adobe Experience Manager.</p></a>
-    <a class="obra obra--texto" href="https://github.com/icer/fondos-concursables" target="_blank" rel="noopener">
-      <h3>Fondos concursables</h3><p>Herramienta abierta para Claude: revisa una postulación contra las bases antes de enviarla y ordena las cotizaciones que la respaldan.</p><span>Ver el código en GitHub</span></a>
+    <a href="https://shilefy.cl" target="_blank" rel="noopener"><img src="images/shilefy-g.webp" width="1600" height="1000" loading="lazy" alt="Portada de shilefy.cl"><h3>Shilefy</h3><p>Mi empresa. Tiendas e IA que atiende, cotiza y cobra.</p></a>
+    <a href="https://pitbikes.cl" target="_blank" rel="noopener"><img src="images/pitbikes-g.webp" width="1600" height="1000" loading="lazy" alt="Portada de pitbikes.cl"><h3>Pitbikes</h3><p>De la ficha de producto a la campaña y el cierre.</p></a>
+    <a href="https://www.peugeot.cl" target="_blank" rel="noopener"><img src="images/peugeot.jpg" width="760" height="475" loading="lazy" alt="Portada de peugeot.cl"><h3>Peugeot Chile</h3><p>Fichas de gama y formularios, sobre Adobe Experience Manager.</p></a>
+    <a href="https://www.opel.cl" target="_blank" rel="noopener"><img src="images/opel.jpg" width="760" height="475" loading="lazy" alt="Portada de opel.cl"><h3>Opel Chile</h3><p>Páginas de modelo y cotizadores, sobre Adobe Experience Manager.</p></a>
   </div>
 </section>
 
-<section class="quien" id="quien" aria-labelledby="t-quien">
-  <div class="quien__izq">
-  <h2 id="t-quien">Primero entiendo el negocio. Después conecto la IA.</h2>
-  <div class="quien__texto">
+<section class="reglas" id="reglas">
+  <div>
+    <h2>Las llaves quedan en tu mano</h2>
+    <ul>
+      <li>Las cuentas están a tu nombre: dominio, tienda, WhatsApp, anuncios y clientes.</li>
+      <li>Tus claves las escribes tú. No las pido por chat, correo ni WhatsApp.</li>
+      <li>Me quitas el acceso cuando quieras.</li>
+      <li>Si un día sigues sin mí, todo queda funcionando y otro equipo puede continuar.</li>
+    </ul>
+  </div>
+  <div class="ficha escrito">
+    <p class="rotulo">Reglas que la IA sigue, escritas contigo</p>
+    <dl>
+      <div><dt>Descuentos</dt><dd>Pregunta siempre</dd></div>
+      <div><dt>Precios</dt><dd>Solo cambian con tu código</dd></div>
+      <div><dt>Pagos</dt><dd>Avisa, nunca mueve plata</dd></div>
+      <div><dt>Si no sabe</dt><dd>Te pasa la conversación</dd></div>
+      <div><dt>Cada cambio</dt><dd>Queda anotado con fecha y hora</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="habilidades" id="habilidades">
+  <h2>Lo que sé hacer y dónde se comprueba</h2>
+  <div class="grupo"><h3>Conectar</h3><ul>
+    <li><b>Agentes de IA que atienden clientes</b><a href="https://shilefy.cl" target="_blank" rel="noopener">Habla con Shile-hi en shilefy.cl</a></li>
+    <li><b>Servidores MCP: Claude o Gemini administran una tienda</b><a href="https://shilefy.cl/products/administra-tu-tienda-desde-cualquier-ia" target="_blank" rel="noopener">Shilefy Tienda IA, en grupo piloto</a></li>
+    <li><b>Automatización con n8n y Cloudflare Workers</b><span>El chat de Shilefy corre sobre un Worker propio</span></li>
+    <li><b>Pagos, envíos y boletas de Chile</b><a href="https://shilefy.cl/pages/precios" target="_blank" rel="noopener">Webpay, Mercado Pago, Flow y Bsale</a></li>
+  </ul></div>
+  <div class="grupo"><h3>Crear</h3><ul>
+    <li><b>Desarrollo con Claude Code</b><a href="https://github.com/icer/icer.github.io" target="_blank" rel="noopener">El código de esta página</a></li>
+    <li><b>Tiendas Shopify, WooCommerce y Jumpseller</b><a href="https://pitbikes.cl" target="_blank" rel="noopener">pitbikes.cl</a></li>
+    <li><b>Sitios corporativos en Adobe Experience Manager</b><a href="https://www.peugeot.cl" target="_blank" rel="noopener">peugeot.cl</a></li>
+    <li><b>JavaScript, TypeScript, PHP y WordPress</b><span>Dieciséis años haciendo web</span></li>
+    <li><b>Diseño, 3D y animación en el navegador</b><span>La nube de esta página, sin librerías</span></li>
+  </ul></div>
+  <div class="grupo"><h3>Controlar</h3><ul>
+    <li><b>Permisos y aprobación por cada cambio</b><span>Solo lectura por defecto, código para confirmar</span></li>
+    <li><b>Instrucciones a medida (skills) para Claude</b><a href="https://github.com/icer/fondos-concursables" target="_blank" rel="noopener">fondos-concursables, código abierto</a></li>
+    <li><b>Campañas en Meta medidas anuncio por anuncio</b><a href="#prueba">Las de Pitbikes</a></li>
+    <li><b>Aparecer en Google y en las respuestas de IA</b><span>Textos y datos estructurados de shilefy.cl</span></li>
+  </ul></div>
+</section>
+
+<section class="quien" id="quien">
+  <div class="quien__nube" data-nube="silueta" data-escala="1.04"></div>
+  <div>
+    <h2>Primero entiendo el negocio. Después conecto la IA.</h2>
     <p>Soy diseñador gráfico y desarrollador. Llevo dieciséis años haciendo web, trece de ellos en los sitios de las marcas de Stellantis en Chile: ahí un formulario caído es una venta perdida.</p>
-    <p>También armé tiendas desde cero, con sus pagos, correos y publicidad. Hoy trabajo con IA todos los días, y la uso igual que cualquier herramienta: le digo qué hacer, reviso lo que entrega y respondo por el resultado.</p>
-    <div class="guia" data-linea="quien"><span class="asiento"></span><p class="dice" lang="es"></p></div>
+    <p>Hoy trabajo con IA todos los días y la uso como cualquier herramienta: le digo qué hacer, reviso lo que entrega y respondo por el resultado.</p>
+    <p>Yo te asesoro uno a uno. Cuando hay que instalar el sistema completo y mantenerlo mes a mes, lo hace <a href="https://shilefy.cl" target="_blank" rel="noopener">Shilefy</a>, mi empresa.</p>
   </div>
-  </div>
-  <figure class="copiloto">
-    <span class="copiloto__foto"><img class="copiloto__retrato" src="images/ivan-brazos.webp" width="1136" height="1320" loading="lazy" alt="Iván Cervantes de brazos cruzados, en blanco y negro"></span>
-    <span class="copiloto__marco"><video id="copiloto" src="video/copiloto.mp4?v=3" poster="images/copiloto.jpg?v=3" width="768" height="960" muted loop playsinline preload="none" aria-label="Iván de pasajero en un carrito, con lentes de sol, mientras otra persona maneja"></video><button type="button" id="copiloto-boton">Pausar</button></span>
-    <figcaption>La IA puede manejar un rato. El destino lo eliges tú.</figcaption>
-  </figure>
 </section>
 
-<section class="contacto" id="contacto" aria-labelledby="t-contacto">
-  <div class="contacto__aro" aria-hidden="true"></div>
-  <h2 id="t-contacto">Partamos por una sola cosa.</h2>
-  <p class="bajada" id="contacto-area">Cuéntame qué tarea te está quitando el tiempo. En 30 minutos vemos si la IA puede hacerla, o te digo si todavía no la necesitas.</p>
-  <div class="guia" data-linea="contacto"><span class="asiento"></span><p class="dice" lang="es"></p></div>
-  <div class="acciones">
-    <a class="btn" href="https://calendly.com/ivanignacioc/30min">Agendar 30 minutos</a>
-    <a class="enlace" id="correo" href="mailto:ivanignacioc@gmail.com">Escribirme un correo</a>
-  </div>
+<section class="cierre" id="contacto">
+  <div class="cierre__nube" data-nube="visto" data-luz=".62"></div>
+  <h2>Parte por la tarea que más te quita tiempo</h2>
+  <p>En 30 minutos vemos si la IA puede hacerla, o te digo si todavía no la necesitas.</p>
+  <div class="acciones"><a class="btn" href="https://calendly.com/ivanignacioc/30min">Agendar 30 minutos</a><a class="enlace" href="mailto:ivanignacioc@gmail.com">Escribirme un correo</a></div>
 </section>
 </main>
 
 <footer class="pie">
   <span>Iván Cervantes, Santiago de Chile</span>
-  <span><a href="https://shilefy.cl">Shilefy</a> <a href="https://www.linkedin.com/in/icervantescerda/">LinkedIn</a> <a href="https://github.com/icer">GitHub</a></span>
-  <span class="pie__firma" aria-hidden="true">Iván Cervantes</span>
+  <span><a href="https://shilefy.cl">Shilefy</a><a href="https://www.linkedin.com/in/icervantescerda/">LinkedIn</a><a href="https://github.com/icer">GitHub</a></span>
 </footer>
 
-<script src="js/dialogo.js?v=no8"></script>
-<script src="js/bocas.js?v=no8"></script>
-<script src="js/escena.js?v=no8"></script>
-<script src="js/film.js?v=no8"></script>
-<script src="js/site.js?v=no8"></script>
+<script src="js/nube.js?v=ve4"></script>
+<script src="js/site.js?v=ve4"></script>
 </body>
 </html>
