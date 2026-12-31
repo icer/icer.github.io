@@ -1,7 +1,10 @@
 /* TODO lo que dice Giro vive aquí. Para cambiar una frase, edita el texto.
    Para agregar un idioma, suma su código en "idiomas" y en cada línea.
    "grabadas": ids que ya tienen audio en voz/<idioma>/<id>.mp3.
-   Si una línea no está grabada, la lee la voz del navegador. */
+   Si un idioma tiene grabaciones, sus líneas sin audio salen solo escritas, para no
+   mezclar voces. Si no tiene ninguna, lee la voz del navegador.
+   Pendientes de grabar en español: crear, mandar, cuidar (ver voz/GUION.md).
+   Guardadas y sin uso hoy: soltar, ventas. */
 window.GUIA = {
   idiomas: { es: "Español", en: "English" },
   grabadas: { es: ["inicio", "todo", "ordenar", "conectar", "soltar", "areas", "marketing", "ventas", "cotizaciones", "cobros", "clientes", "reportes", "trabajo", "quien", "contacto"], en: [] },
@@ -14,6 +17,12 @@ window.GUIA = {
                     en: "First we tidy up. Automating a mess just makes it a faster mess." },
     conectar:     { es: "Ahora las áreas se hablan entre ellas. Nadie copia y pega a las once de la noche.",
                     en: "Now the areas talk to each other. Nobody copies and pastes at eleven at night." },
+    crear:        { es: "Yo hago el borrador. El ojo lo pones tú.",
+                    en: "I write the draft. You bring the eye." },
+    mandar:       { es: "Nada importante sale sin tu sí. Yo tampoco.",
+                    en: "Nothing important goes out without your yes. Neither do I." },
+    cuidar:       { es: "El que ya te compró no es un desconocido. Salúdalo.",
+                    en: "Someone who already bought from you isn't a stranger. Say hi." },
     soltar:       { es: "Y esta es la gracia: sales tú, y sigue girando.",
                     en: "And here's the point: you step out, and it keeps turning." },
     areas:        { es: "Elige la que más tiempo te quita. No le cuento a nadie.",

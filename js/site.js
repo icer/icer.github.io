@@ -4,14 +4,15 @@
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const leer = k => { try { return localStorage.getItem(k); } catch { return null; } };
 
-  /* ---------- Áreas: textos del sitio ---------- */
+  /* ---------- Las seis piezas (mismas de la presentación de Shilefy) ----------
+     nombre, qué conecta, qué crea, qué propone la IA, [aprobar, rechazar], registro al aprobar, línea de Giro */
   const AREAS = {
-    marketing:    ["Marketing", "Publicas cuando queda tiempo y no sabes qué aviso trajo a quién.", "Campañas conectadas a la tienda, correos por etapa y cada contacto con su origen registrado.", "Qué se ofrece y cuánto se invierte."],
-    ventas:       ["Ventas", "Los pedidos llegan por cinco lados y alguien los pasa a mano.", "Una tienda que muestra stock, cobra y confirma a cualquier hora. Los carros abandonados se retoman solos.", "Precios, descuentos y excepciones."],
-    cotizaciones: ["Cotizaciones", "Cada cotización parte de copiar la anterior y rogar que cuadre.", "El cliente pide, el sistema calcula con tus reglas y deja el documento listo para enviar.", "Aprobar las que se salen de la lista."],
-    cobros:       ["Cobros", "Revisas la cuenta para saber quién pagó y te cuesta insistir.", "Links de pago, avisos antes del vencimiento y un registro de lo pendiente siempre al día.", "A quién le das más plazo."],
-    clientes:     ["Clientes", "Contestas lo mismo todo el día: precio, horario, despacho.", "Un agente de IA responde con la información real de tu negocio y te pasa la conversación cuando hace falta una persona.", "Los casos delicados."],
-    reportes:     ["Reportes", "El cierre de mes es una tarde armando planillas.", "Un resumen que llega solo, con lo que entró, lo que salió y lo que se está atrasando.", "Qué cambiar el mes que viene."]
+    atraer:    ["Atraer", "Meta Ads, Instagram y Google.", "Anuncios y contenido para gente que ya quiere comprar.", "El aviso «Últimas unidades» rinde más que los otros. ¿Le paso $20.000 del que no vende?", ["Mover la plata", "Déjalo así"], "Presupuesto movido a «Últimas unidades»", "marketing"],
+    responder: ["Responder", "WhatsApp Business, tu web y tu catálogo.", "Respuestas con tu precio, tu stock y tu despacho reales.", "Pedro pide 10% de descuento por llevar dos. Eso no está en mis reglas. ¿Se lo doy?", ["Dar el descuento", "Precio normal"], "Pedro recibió 10% por dos unidades", "clientes"],
+    cotizar:   ["Cotizar", "Tu lista de precios, Bsale y n8n.", "La cotización con tu formato, en minutos, y su seguimiento.", "Cotización 187 para Marcela: limpieza de oficina, $183.000 con IVA. ¿La envío?", ["Aprobar y enviar", "Todavía no"], "Cotización 187 enviada a Marcela", "cotizaciones"],
+    cobrar:    ["Cobrar", "Mercado Pago, Webpay y Bsale.", "El link de pago, el aviso de pago recibido y la boleta.", "Llegó una transferencia de $183.000. Calza con la cotización 187. ¿La marco como pagada?", ["Marcar pagada", "Quiero revisarla"], "Cotización 187 pagada, boleta en camino", "cobros"],
+    cuidar:    ["Cuidar", "HubSpot y WhatsApp.", "El historial de cada cliente y el mensaje para volver a venderle.", "Marcela compró hace un mes. Le escribí: «¿Repetimos la limpieza?». ¿Se lo mando?", ["Mandar mensaje", "No la molestes"], "Mensaje enviado a Marcela", "cuidar"],
+    medir:     ["Medir", "Google Sheets y n8n.", "Un reporte semanal: qué entró, qué falta cobrar y qué aviso vendió.", "Reporte del lunes: el aviso «Rebaja» gastó $14.000 y no vendió. ¿Lo pauso?", ["Pausar el aviso", "Una semana más"], "Aviso «Rebaja» en pausa", "reportes"]
   };
   const IDS = Object.keys(AREAS);
 
@@ -19,7 +20,7 @@
   let idioma = leer("giro-idioma"); if (!G.idiomas[idioma]) idioma = "es";
   let voz = false, audio = null, activo = null, turno = 0, dicho = { id: "", fin: true };
   const boca = $(".giro__boca");
-  const cuerpo = document.body, bVoz = $("#voz");
+  const barra = $(".tope"), cuerpo = document.body, bVoz = $("#voz");
 
   const callar = () => {
     turno++;
@@ -38,6 +39,8 @@
     const yo = turno; dicho = { id, fin: false };
     const on = () => yo === turno && cuerpo.classList.add("hablando"), off = () => { if (yo === turno) { cuerpo.classList.remove("hablando"); boca.style.transform = ""; dicho.fin = true; } };
     const leerla = () => {
+      /* este idioma ya tiene una voz propia: la línea que falta se lee, no se oye */
+      if ((G.grabadas[idioma] || []).length) { if (yo === turno) setTimeout(off, 900 + G.lineas[id][idioma].length * 60); return; }
       if (yo !== turno || !("speechSynthesis" in window)) return;
       const u = new SpeechSynthesisUtterance(G.lineas[id][idioma]), v = vozNavegador();
       u.lang = v ? v.lang : idioma; if (v) u.voice = v;
@@ -52,9 +55,9 @@
   };
   const escribir = (guia, animar = true) => {
     const p = $(".dice", guia), t = G.lineas[guia.dataset.linea][idioma];
-    p.lang = idioma; p.replaceChildren(...t.split(" ").map((w, i) => {
+    p.lang = idioma; p.replaceChildren(...t.split(" ").flatMap((w, i) => {
       const s = document.createElement("span"); s.textContent = w;
-      s.style.animationDelay = animar ? i * 55 + "ms" : "0ms"; return s;
+      s.style.animationDelay = animar ? i * 45 + "ms" : "0ms"; return [s, " "];
     }));
   };
   const decir = (guia, id) => {
@@ -118,33 +121,33 @@
       while (sigue() && k < 1) { k = Math.min(1, (performance.now() - t) / ms); const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; scrollTo({ top: a + (b - a) * e, behavior: "instant" }); await reloj(); }
     };
     await oir("inicio");
-    for (const p of pasos) { if (!sigue()) return; const r = $("h3", p).getBoundingClientRect(); await ir(r.top + scrollY - innerHeight * (innerWidth <= 800 ? .72 : .42), p === pasos[0] ? 4200 : 2200); await oir(p.dataset.dice); }
-    if (sigue()) { await ir($("#areas").getBoundingClientRect().top + scrollY, 5200); }
+    for (const p of pasos) { if (!sigue()) return; const r = $("h3", p).getBoundingClientRect(); await ir(r.top + scrollY - innerHeight * (innerWidth <= 800 ? .72 : .42), p === pasos[0] ? 4800 : 2800); await oir(p.dataset.dice); }
+    if (sigue()) { await ir($("#piezas").getBoundingClientRect().top + scrollY, 3400); }
   };
 
   /* ---------- La rueda ---------- */
   const NS = "http://www.w3.org/2000/svg", rueda = $("#rueda"), R = 200, C = 300;
   const el = (n, a, padre = rueda) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); padre.append(e); return e; };
-  const orden = ["marketing", "ventas", "cotizaciones", "cobros", "clientes", "reportes"];
+  const orden = IDS;
   const largo = 2 * Math.PI * R;
-  const anillo = el("circle", { cx: C, cy: C, r: R, fill: "none", stroke: "#8DB2F7", "stroke-width": 16, "stroke-dasharray": largo, transform: `rotate(-90 ${C} ${C})` });
-  const radios = orden.map(() => el("line", { stroke: "#16233F", "stroke-width": 3 }));
-  const puntos = orden.map(() => el("circle", { r: 8, fill: "#2448B0" }));
+  const anillo = el("circle", { cx: C, cy: C, r: R, fill: "none", stroke: "#8C8D91", "stroke-width": 7, "stroke-dasharray": largo, transform: `rotate(-90 ${C} ${C})` });
+  const radios = orden.map(() => el("line", { stroke: "#6E6F75", "stroke-width": 1.5 }));
+  const puntos = orden.map(() => el("circle", { r: 5, fill: "#F2F2F0" }));
   const tu = el("g", {});
-  el("circle", { r: 50, fill: "#FDE397", stroke: "#16233F", "stroke-width": 4 }, tu);
-  const tuTexto = el("text", { "text-anchor": "middle", y: 10, "font-size": 30, fill: "#16233F" }, tu); tuTexto.textContent = "Tú";
-  const solo = el("text", { x: C, y: C + 12, "text-anchor": "middle", "font-size": 38, fill: "#2448B0" }); solo.textContent = "Gira solo";
-  const DES = [[-60, -14, -9], [52, -46, 8], [34, 52, -7], [-50, 26, 10], [-34, 48, -8], [36, -58, 7]];
+  el("circle", { r: 50, fill: "#F2F2F0" }, tu);
+  const tuTexto = el("text", { "text-anchor": "middle", y: 10, "font-size": 30, fill: "#111216" }, tu); tuTexto.textContent = "Tú";
+  const solo = el("text", { x: C, y: C + 12, "text-anchor": "middle", "font-size": 70, fill: "#F2F2F0" }); solo.textContent = "IA";
+  const DES = [[-34, -8, -4], [28, -26, 3], [18, 30, -3], [-28, 14, 4], [-20, 28, -3], [20, -32, 3]];
   const nodos = orden.map((id, i) => {
-    const g = el("g", {}); el("rect", { x: -80, y: -29, width: 160, height: 58, rx: 29, fill: "#16233F" }, g);
+    const g = el("g", {}); el("rect", { x: -80, y: -29, width: 160, height: 58, rx: 29, fill: "#1E1F25", stroke: "#55565C" }, g);
     el("text", { "text-anchor": "middle", y: 8, "font-size": 23, fill: "#fff" }, g).textContent = AREAS[id][0];
     const a = (-90 + i * 60) * Math.PI / 180;
     return { g, x: C + R * Math.cos(a), y: C + R * Math.sin(a), d: DES[i] };
   });
   let paso = 0; const v = { caos: 1, radio: 1, anillo: 0, fuera: 0 };
-  const META = [{ caos: 1, radio: 1, anillo: 0, fuera: 0 }, { caos: 0, radio: .35, anillo: 0, fuera: 0 }, { caos: 0, radio: .12, anillo: 1, fuera: 0 }, { caos: 0, radio: 0, anillo: 1, fuera: 1 }];
+  const META = [{ caos: 1, radio: 1, anillo: 0, fuera: 0 }, { caos: 0, radio: .35, anillo: 0, fuera: 0 }, { caos: 0, radio: 0, anillo: 1, fuera: 1 }, { caos: 0, radio: 0, anillo: 1, fuera: 1 }, { caos: 0, radio: 1, anillo: 1, fuera: 0 }];
   const pintar = (t, dt) => {
-    for (const k in v) v[k] += (META[paso][k] - v[k]) * (quieto ? 1 : 1 - Math.exp(-dt / 260));
+    for (const k in v) v[k] += (META[paso][k] - v[k]) * (quieto ? 1 : 1 - Math.exp(-dt / 520));
     anillo.setAttribute("stroke-dashoffset", largo * (1 - v.anillo));
     const cx = C + 240 * v.fuera, cy = C - 238 * v.fuera;
     tu.setAttribute("transform", `translate(${cx} ${cy})`); solo.setAttribute("opacity", Math.max(0, v.fuera * 2 - 1));
@@ -153,8 +156,8 @@
       n.g.setAttribute("transform", `translate(${x} ${y}) rotate(${n.d[2] * v.caos})`);
       const l = radios[i]; l.setAttribute("x1", x); l.setAttribute("y1", y); l.setAttribute("x2", cx); l.setAttribute("y2", cy); l.setAttribute("opacity", v.radio);
       const p = puntos[i];
-      if (v.anillo > .9) { const a = (t / 9000 + i / 6) * 2 * Math.PI; p.setAttribute("cx", C + R * Math.cos(a)); p.setAttribute("cy", C + R * Math.sin(a)); p.setAttribute("opacity", 1); }
-      else { const f = quieto ? .5 : (t / 1500 + i * .37) % 1; p.setAttribute("cx", x + (cx - x) * f); p.setAttribute("cy", y + (cy - y) * f); p.setAttribute("opacity", v.radio > .6 ? 1 : 0); }
+      if (v.anillo > .9 && v.fuera > .5) { const a = (t / 18000 + i / 6) * 2 * Math.PI; p.setAttribute("cx", C + R * Math.cos(a)); p.setAttribute("cy", C + R * Math.sin(a)); p.setAttribute("opacity", 1); }
+      else { const f0 = quieto ? .5 : (t / 3200 + i * .37) % 1, f = paso === 4 ? 1 - f0 : f0; p.setAttribute("cx", x + (cx - x) * f); p.setAttribute("cy", y + (cy - y) * f); p.setAttribute("opacity", v.radio > .6 ? 1 : 0); }
     });
   };
   const pasos = $$(".pasos li[data-paso]"), guiaVuelta = $("#guia-vuelta");
@@ -167,17 +170,40 @@
     }
   };
 
-  /* ---------- Selector de áreas ---------- */
-  const lista = $("#lista-areas"), panel = $("#panel-area"), guiaAreas = $("#guia-areas");
+  /* ---------- La mesa: la IA propone, la persona aprueba ---------- */
+  const lista = $("#lista-areas"), panel = $("#panel-area"), guiaAreas = $("#guia-areas"), registro = $("#registro");
+  const nodo = (etiqueta, texto, clase) => { const e = document.createElement(etiqueta); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+  const anotar = texto => {
+    $(".vacio", registro)?.remove();
+    const li = nodo("li"), ahora = new Date(), h = nodo("time", ahora.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", hour12: false }));
+    li.append(h, nodo("span", texto)); registro.prepend(li);
+    while (registro.children.length > 3) registro.lastChild.remove();
+  };
   const abrir = (id, usuario) => {
-    const [nombre, hoy, solo_, tuyo] = AREAS[id];
+    const [nombre, conecta, crea, propone, [si, no], hecho, linea] = AREAS[id];
     $$("button", lista).forEach(b => { const s = b.dataset.id === id; b.setAttribute("aria-selected", s); b.tabIndex = s ? 0 : -1; });
     panel.setAttribute("aria-labelledby", "tab-" + id);
-    panel.innerHTML = `<div><h4>Hoy</h4><p>${hoy}</p></div><div><h4>Andando solo</h4><p class="grande">${solo_}</p></div><div><h4>Tú decides</h4><p>${tuyo}</p></div><a class="btn" href="#contacto">Quiero soltar esto</a>`;
+    const par = nodo("div", "", "mesa__par"), a = nodo("div"), b = nodo("div"), caja = nodo("div", "", "propuesta");
+    a.append(nodo("h3", "Conecta"), nodo("p", conecta)); b.append(nodo("h3", "Crea"), nodo("p", crea)); par.append(a, b);
+    const proponer = foco => {
+      const botones = nodo("div"), bSi = nodo("button", si), bNo = nodo("button", no); bSi.type = bNo.type = "button";
+      bSi.onclick = () => resolver("Listo. Lo hice porque tú lo aprobaste.", hecho);
+      bNo.onclick = () => resolver("Entendido. No hice nada.", "Rechazaste una propuesta de " + nombre.toLowerCase());
+      botones.append(bSi, bNo); caja.replaceChildren(nodo("h3", "La IA propone. Tú decides."), nodo("p", propone), botones); if (foco) bSi.focus();
+    };
+    const resolver = (texto, nota) => {
+      anotar(nota);
+      const fila = nodo("div"), otra = nodo("button", "Volver a decidir"); otra.type = "button"; otra.onclick = () => proponer(true);
+      fila.append(otra); caja.replaceChildren(nodo("h3", "Tú mandas."), nodo("p", texto), fila); otra.focus({ preventScroll: true });
+    };
+    proponer();
+    const ir = nodo("a", "Quiero partir por esto", "enlace"); ir.href = "#contacto";
+    panel.replaceChildren(par, caja, ir);
+    if (usuario) { panel.classList.remove("cambia"); void panel.offsetWidth; panel.classList.add("cambia"); }
     if (!usuario) return;
-    decir(guiaAreas, id);
-    $("#contacto-area").textContent = `Elegiste ${nombre.toLowerCase()}. En 30 minutos vemos cómo lo haces hoy, si se puede soltar y por dónde partir.`;
-    $("#correo").href = `mailto:ivanignacioc@gmail.com?subject=${encodeURIComponent("Quiero soltar: " + nombre)}`;
+    decir(guiaAreas, linea);
+    $("#contacto-area").textContent = `Elegiste ${nombre.toLowerCase()}. En 30 minutos vemos cómo lo haces hoy, qué puede hacer la IA y qué sigue en tus manos.`;
+    $("#correo").href = `mailto:ivanignacioc@gmail.com?subject=${encodeURIComponent("Asesoría en IA: " + nombre.toLowerCase())}`;
   };
   IDS.forEach(id => {
     const b = document.createElement("button"); b.type = "button"; b.role = "tab"; b.id = "tab-" + id; b.dataset.id = id;
@@ -187,7 +213,7 @@
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
     e.preventDefault(); const i = (IDS.indexOf(document.activeElement.dataset.id) + d + IDS.length) % IDS.length; abrir(IDS[i], true); $("#tab-" + IDS[i]).focus();
   };
-  abrir("marketing");
+  abrir("cotizar");
 
   /* ---------- Video: solo corre a la vista y se puede pausar ---------- */
   const vid = $("#copiloto"), bVid = $("#copiloto-boton"); let quiere = !quieto;
@@ -195,24 +221,52 @@
   bVid.onclick = () => { quiere = vid.paused; quiere ? vid.play() : vid.pause(); };
   new IntersectionObserver(([x]) => x.isIntersecting && quiere ? vid.play().catch(() => {}) : vid.pause(), { threshold: .25 }).observe(vid);
 
+  /* ---------- Movimiento base ---------- */
+  if (!quieto) {
+    document.documentElement.classList.add("anima");
+    /* cada bloque sube 48 px y frena largo, una sola vez */
+    const ve = new IntersectionObserver(xs => xs.forEach(x => { if (x.isIntersecting) { x.target.classList.add("llega"); ve.unobserve(x.target); } }), { rootMargin: "0px 0px -9% 0px" });
+    const sube = (s, escalon = 0) => $$(s).forEach((e, i) => { e.classList.add("espera"); if (escalon) e.style.setProperty("--d", (i % 3) * escalon + "ms"); ve.observe(e); });
+    sube(".vuelta__texto>h2,.piezas h2,.asesoria>h2,.habilidades>h2,.trabajo h2,.quien h2,.contacto h2,.llaves,.quien__texto>p,.copiloto,.contacto .bajada,.contacto .acciones,.mesa,.piezas__lista");
+    sube(".modos article,.obra", 110); sube(".grupo li,.grupo>h3");
+  }
+  /* rueda del mouse con inercia. Teclado, barra, táctil y enlaces siguen siendo los del navegador */
+  let destino = 0, inercia = false;
+  if (!quieto && matchMedia("(pointer:fine)").matches) {
+    addEventListener("wheel", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (!inercia) { destino = scrollY; inercia = true; }
+      destino = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, destino + e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1)));
+    }, { passive: false });
+    ["keydown", "pointerdown", "touchstart", "click"].forEach(e => addEventListener(e, () => { inercia = false; }, { passive: true, capture: true }));
+  }
+  const deslizar = dt => {
+    if (!inercia) return;
+    const falta = destino - scrollY;
+    if (Math.abs(falta) < 1) { inercia = false; return; }
+    const paso = falta * (1 - Math.exp(-dt / 135));
+    scrollTo({ top: scrollY + (Math.abs(paso) < 1 ? Math.sign(falta) : paso), behavior: "instant" });
+  };
+
   /* ---------- Un solo reloj ---------- */
   const film = window.Film && window.Film(quieto);
   let antes = 0, ix = 0, iy = 0, qx = 0, qy = 0;
   const cuadro = t => {
     const dt = Math.min(500, t - antes); antes = t;
-    medirPaso(); elegir();
+    deslizar(dt); barra.classList.toggle("fijo", scrollY > 40); medirPaso(); elegir();
     if (activo) {
-      const r = $(".asiento", activo).getBoundingClientRect(), k = quieto || !desde ? 1 : Math.min(1, (t - t0) / 850), e = 1 - Math.pow(1 - k, 3);
-      const nx = desde ? desde[0] + (r.left - desde[0]) * e : r.left, ny = desde ? desde[1] + (r.top - desde[1]) * e - Math.sin(Math.PI * e) * 46 : r.top;
+      const r = $(".asiento", activo).getBoundingClientRect(), k = quieto || !desde ? 1 : Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 4);
+      const nx = desde ? desde[0] + (r.left - desde[0]) * e : r.left, ny = desde ? desde[1] + (r.top - desde[1]) * e - Math.sin(Math.PI * e) * 16 : r.top;
       px = nx; py = ny;
       giro.style.transform = `translate(${px}px,${py}px)`; giro.style.opacity = 1;
-      const meta = guias.indexOf(activo) * 360 + rot, actual = parseFloat(aro.dataset.r || 0), sig = quieto ? meta : actual + (meta - actual) * (1 - Math.exp(-dt / 220));
+      const meta = guias.indexOf(activo) * 360 + rot, actual = parseFloat(aro.dataset.r || 0), sig = quieto ? meta : actual + (meta - actual) * (1 - Math.exp(-dt / 560));
       aro.dataset.r = sig; aro.style.transform = `rotate(${sig}deg)`;
       const dx = mx - px - r.width / 2, dy = my - py - r.height / 2, m = Math.hypot(dx, dy) || 1, f = mx ? Math.min(5, m / 50) : 0;
       cara.style.transform = `translate(${dx / m * f}px,${dy / m * f}px)`;
       if (film) {
         /* se inclina hacia donde vuela y mira al cursor */
-        const a = quieto ? 1 : 1 - Math.exp(-dt / 140); ix += ((px - qx) / Math.max(dt, 8) * .5 + dx / m * f * .06 - ix) * a; iy += ((py - qy) / Math.max(dt, 8) * .5 + dy / m * f * .06 - iy) * a; qx = px; qy = py;
+        const a = quieto ? 1 : 1 - Math.exp(-dt / 320); ix += ((px - qx) / Math.max(dt, 8) * .5 + dx / m * f * .06 - ix) * a; iy += ((py - qy) / Math.max(dt, 8) * .5 + dy / m * f * .06 - iy) * a; qx = px; qy = py;
         ix = Math.max(-1.1, Math.min(1.1, ix)); iy = Math.max(-1.1, Math.min(1.1, iy)); film.guia(t, sig, ix, iy, px, py, r.width);
       }
       const B = audio && !audio.paused && window.BOCAS && (BOCAS[idioma] || {})[dicho.id];

@@ -6,6 +6,7 @@
   --tono    cercano | natural | cine | giro   (cercano reescribe melodía y ritmo, ver melodia.py)
   --usar    qué trozos usar, en orden de guion, si hubo repeticiones: 1,2,4,5...
   --idioma  es (por defecto) | en
+  --solo    monta solo estas líneas y conserva las demás: crear,mandar,cuidar
 """
 import argparse, json, re, subprocess, sys, tempfile, wave
 from array import array
@@ -58,8 +59,13 @@ def boca(mp3):
     n = 320; e = [sum(abs(v) for v in x[i:i + n]) / n for i in range(0, len(x), n)]; tope = sorted(e)[int(len(e) * .95)] or 1
     return [min(9, round(9 * v / tope)) for v in e]
 
-p = argparse.ArgumentParser(); p.add_argument("toma"); p.add_argument("--tono", choices=TONOS); p.add_argument("--usar"); p.add_argument("--idioma", default="es"); p.add_argument("--pausa", type=float, default=1.3); p.add_argument("--salida"); p.add_argument("--cortes", help="inicio-fin en segundos, separados por coma")
-o = p.parse_args(); lineas = ids(o.idioma); T = [(float(a) - .08, float(b) + .2) for a, b in (c.split("-") for c in o.cortes.split(","))] if o.cortes else trozos(o.toma, o.pausa)
+p = argparse.ArgumentParser(); p.add_argument("toma"); p.add_argument("--tono", choices=TONOS); p.add_argument("--usar"); p.add_argument("--idioma", default="es"); p.add_argument("--pausa", type=float, default=1.3); p.add_argument("--salida"); p.add_argument("--solo"); p.add_argument("--cortes", help="inicio-fin en segundos, separados por coma")
+o = p.parse_args(); lineas = ids(o.idioma)
+if o.solo:
+    pedidas = o.solo.split(","); textos = dict(lineas); faltan = [k for k in pedidas if k not in textos]
+    if faltan: sys.exit("No existen en dialogo.js: " + ", ".join(faltan))
+    lineas = [(k, textos[k]) for k in pedidas]
+T = [(float(a) - .08, float(b) + .2) for a, b in (c.split("-") for c in o.cortes.split(","))] if o.cortes else trozos(o.toma, o.pausa)
 print(f"{len(T)} frases encontradas, el guion tiene {len(lineas)}")
 for i, (a, b) in enumerate(T, 1): print(f"  {i:2}  {a:6.1f}s  dura {b - a:4.1f}s")
 if not o.tono: sys.exit()
@@ -78,6 +84,6 @@ for (k, texto), u in zip(lineas, U):
     bocas[k] = boca(f)
 print("Audios en", base)
 if o.salida: sys.exit()
-j = RAIZ / "js/bocas.js"; t = j.read_text(); d = json.loads(re.search(r"BOCAS = (\{.*\});", t, re.S).group(1)); d[o.idioma] = bocas
+j = RAIZ / "js/bocas.js"; t = j.read_text(); d = json.loads(re.search(r"BOCAS = (\{.*\});", t, re.S).group(1)); d[o.idioma] = {**d.get(o.idioma, {}), **bocas} if o.solo else bocas
 j.write_text("/* Movimiento de la boca, lo escribe voz/montar.py */\nwindow.BOCAS = " + json.dumps(d, separators=(",", ":")) + ";\n")
-g = RAIZ / "js/dialogo.js"; t = g.read_text(); g.write_text(re.sub(rf"(grabadas: \{{.*?{o.idioma}: )\[[^\]]*\]", lambda m: m.group(1) + json.dumps(list(bocas)), t, count=1))
+g = RAIZ / "js/dialogo.js"; t = g.read_text(); g.write_text(re.sub(rf"(grabadas: \{{.*?{o.idioma}: )\[[^\]]*\]", lambda m: m.group(1) + json.dumps(list(d[o.idioma])), t, count=1))
